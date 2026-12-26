@@ -1,6 +1,6 @@
-# One orthographic drawing determines a 3D Euler spiral
+# Uniqueness and reconstruction of 3D Euler spirals from a single orthographic projection
 
-Code and data for the paper "One orthographic drawing determines a 3D Euler spiral: uniqueness and reconstruction" by Ali Fakih.
+Code and data for the paper "Uniqueness and reconstruction of 3D Euler spirals from a single orthographic projection" by Ali Fakih.
 
 A 3D Euler spiral is a space curve whose curvature and torsion are linear in arc length. The paper proves that one exact orthographic drawing fixes such a curve up to its mirror image in depth, except when the drawing is a straight line, a circular arc or a planar Euler spiral. The solver here recovers the curve, in one or several segments, from the drawing.
 
