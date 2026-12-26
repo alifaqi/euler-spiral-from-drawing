@@ -1,0 +1,34 @@
+{
+ "2023": {
+  "coarse": {
+   "T": 0.05,
+   "unit": 1000
+  },
+  "fine": {
+   "T": 0.018,
+   "unit": 100
+  }
+ },
+ "helix": {
+  "clean": "raw",
+  "noise": "smooth"
+ },
+ "free": {
+  "clean": {
+   "rmin": 0.02,
+   "rmax": 0.15,
+   "delta": 0.99,
+   "points": 50,
+   "q": 3,
+   "spacing": "log"
+  },
+  "noise": {
+   "rmin": 0.01,
+   "rmax": 0.1,
+   "delta": 0.99,
+   "points": 50,
+   "q": 3,
+   "spacing": "log"
+  }
+ }
+}

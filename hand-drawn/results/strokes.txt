@@ -1,0 +1,20 @@
+loops_row new 0.01 seg 1 fit rms/max 0.37 0.95 depth range/len2d 0.26 3D diff to tol.005: 3.6 alts: [] 
+loops_row new 0.005 seg 4 fit rms/max 0.21 0.51 depth range/len2d 0.34 3D diff to tol.005: 0.0 alts: [2.5, 3.4, 10.0] 
+loops_row new 0.003 seg 4 fit rms/max 0.21 0.52 depth range/len2d 0.43 3D diff to tol.005: 2.5 alts: [5.3, 8.2, 2.0] 
+  wobble rms 0.212 corr length % 1.25
+loops_corner new 0.01 seg 8 fit rms/max 0.51 2.48 depth range/len2d 0.43 3D diff to tol.005: 11.2 alts: [10.6, 7.5, 37.7] flat spiral
+loops_corner new 0.005 seg 6 fit rms/max 0.18 0.51 depth range/len2d 0.88 3D diff to tol.005: 0.0 alts: [9.6] 
+  wobble rms 0.181 corr length % 1.00
+loops_column new 0.01 seg 1 fit rms/max 0.34 0.85 depth range/len2d 0.21 3D diff to tol.005: 0.1 alts: [] 
+loops_column new 0.005 seg 1 fit rms/max 0.33 0.85 depth range/len2d 0.22 3D diff to tol.005: 0.0 alts: [] 
+loops_column new 0.003 seg 7 fit rms/max 0.12 0.32 depth range/len2d 0.22 3D diff to tol.005: 5.9 alts: [1.6, 3.5, 6.2] 
+  wobble rms 0.335 corr length % 2.25
+bend new 0.01 seg 2 fit rms/max 0.19 0.49 depth range/len2d 0.70 3D diff to tol.005: 4.5 alts: [4.6, 4.5, 3.4] 
+bend new 0.005 seg 3 fit rms/max 0.18 0.45 depth range/len2d 0.83 3D diff to tol.005: 0.0 alts: [3.3, 2.7] 
+bend new 0.003 seg 2 fit rms/max 0.19 0.49 depth range/len2d 0.70 3D diff to tol.005: 4.5 alts: [11.3, 2.3, 11.1] 
+bend new 0.002 seg 2 fit rms/max 0.19 0.49 depth range/len2d 0.70 3D diff to tol.005: 4.5 alts: [1.4, 12.9] 
+  wobble rms 0.186 corr length % 1.50
+flat_spiral new 0.01 seg 2 fit rms/max 0.37 0.79 depth range/len2d 0.80 3D diff to tol.005: 11.4 alts: [13.5, 5.0] 
+flat_spiral new 0.005 seg 4 fit rms/max 0.18 0.45 depth range/len2d 0.65 3D diff to tol.005: 0.0 alts: [12.6, 12.7, 9.6] 
+flat_spiral new 0.003 seg 4 fit rms/max 0.18 0.46 depth range/len2d 0.46 3D diff to tol.005: 5.0 alts: [2.5] 
+  wobble rms 0.183 corr length % 1.50

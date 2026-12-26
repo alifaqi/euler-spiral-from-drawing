@@ -1,0 +1,20 @@
+generic     n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 3.90 max 7; extra lifts surviving orders 6-11: 0; closest impostor mismatch 8.6e-04; 36s
+   near kconst mismatch 4.7e-05 dist to true 4.9e-04 c [ 0.47037851  0.26285817 -1.43458854] true [ 0.47087194  0.26292703 -1.43473399]
+   near kconst mismatch 3.4e-05 dist to true 4.3e-02 c [0.39124437 1.81884572 0.2874628 ] true [0.34854897 1.81417175 0.24712573]
+kconst      n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 3.83 max 7; extra lifts surviving orders 6-11: 0; closest impostor mismatch 3.4e-05; 34s
+tconst      n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 4.07 max 10; extra lifts surviving orders 6-11: 0; closest impostor mismatch 3.7e-04; 41s
+   near helix mismatch 6.7e-06 dist to true 2.2e-02 c [0.73322581 2.53880502 0.3095267 ] true [0.74837244 2.53264473 0.28777951]
+   near helix mismatch 9.5e-06 dist to true 1.3e-01 c [ 0.73320962  2.06739538 -0.46837445] true [ 0.80130557  2.05716871 -0.33995897]
+   near helix mismatch 3.1e-05 dist to true 1.0e+00 c [ 0.07040775  0.83647995 -0.11527315] true [0.03033192 1.85586313 0.1753247 ]
+   near helix mismatch 1.4e-05 dist to true 5.8e-01 c [0.61323161 1.93084212 0.42633299] true [0.03033192 1.85586313 0.1753247 ]
+   near helix mismatch 9.9e-06 dist to true 3.7e-01 c [0.39833404 1.58917628 0.32115207] true [0.03033192 1.85586313 0.1753247 ]
+helix       n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 4.20 max 6; extra lifts surviving orders 6-11: 0; closest impostor mismatch 6.7e-06; 44s
+flat        n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 4.53 max 10; extra lifts surviving orders 6-11: 0; closest impostor mismatch 5.5e-04; 37s
+ratio       n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 4.00 max 7; extra lifts surviving orders 6-11: 0; closest impostor mismatch 5.4e-04; 36s
+   near mostlyaxis mismatch 1.8e-07 dist to true 1.0e-04 c [ 0.49704199  1.39197616 -0.28440634] true [ 0.49693886  1.39193405 -0.28436137]
+   near mostlyaxis mismatch 8.2e-05 dist to true 1.8e-01 c [0.06630657 1.57226158 0.16914234] true [ 0.05772013  1.67856771 -0.01106213]
+   near mostlyaxis mismatch 4.7e-05 dist to true 3.6e-01 c [0.7097506  2.10243156 0.30707121] true [0.73573818 1.74374163 0.31134932]
+   near mostlyaxis mismatch 3.9e-06 dist to true 6.6e-01 c [0.07089602 1.11049575 0.05499888] true [0.73573818 1.74374163 0.31134932]
+   near mostlyaxis mismatch 6.3e-05 dist to true 2.2e-01 c [0.81132077 1.52019934 0.39777368] true [0.73573818 1.74374163 0.31134932]
+   near mostlyaxis mismatch 5.9e-06 dist to true 7.2e-01 c [0.01937067 1.13005999 0.02013414] true [0.73573818 1.74374163 0.31134932]
+mostlyaxis  n=30 true lift found in all but 0; lifts agreeing to 5th order (mod mirror): mean 5.77 max 10; extra lifts surviving orders 6-11: 0; closest impostor mismatch 1.8e-07; 40s
