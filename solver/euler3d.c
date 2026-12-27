@@ -88,24 +88,46 @@ static void at(const d*c,d f,d*o,d*v,d*a){   /* position, first and second deriv
     v[q]=c[1]+f*(2*c[2]+f*(3*c[3]+f*(4*c[4]+f*5*c[5])));
     a[q]=2*c[2]+f*(6*c[3]+f*(12*c[4]+f*20*c[5]));}
 }
-/* Closest point to Q on one step, searched in f in [lo,hi] from f0: safeguarded Newton on
- * (Q-o).o'=0. Returns the squared distance; *ff is the point found, *val the signed normal distance,
- * *open is 1 if the distance still decreases across the end of [lo,hi], so that this is no foot. */
-static d foot(const d*c,const d*Q,d lo,d hi,d f,d*ff,d*val,int*open){
-  d a0=lo,b0=hi;
-  d o[2],v[2],a[2],ex=0,ey=0;
-  for(int it=0;;it++){
-    at(c,f,o,v,a);ex=Q[0]-o[0];ey=Q[1]-o[1];
-    if(it==30||hi-lo<1e-13)break;
-    d g=ex*v[0]+ey*v[1],v2=v[0]*v[0]+v[1]*v[1],H=v2-ex*a[0]-ey*a[1],n;
-    if(g>0)lo=f;else hi=f;              /* the distance decreases towards the foot */
-    n=f+g/(H>0.1*v2?H:v2+1e-300);
-    if(n>hi||n<lo)n=it<2?(n>hi?hi:lo):(lo+hi)/2;
-    if(fabs(n-f)<1e-11)break;
-    f=n;}
-  d g=(ex*v[0]+ey*v[1])/(v[0]*v[0]+v[1]*v[1]+1e-300);*open=(g>1e-7&&b0-f<1e-6)||(g<-1e-7&&f-a0<1e-6);
-  d n=hypot(v[0],v[1])+1e-300;*ff=f;*val=(ey*v[0]-ex*v[1])/n;return ex*ex+ey*ey;
+/* Bernstein coefficients on [0,1] of g(f) = (Q-o(f)).o'(f), degree 9, for the quintic of step j. g > 0 where the
+ * distance to Q decreases. The end values use the node data, so neighbouring steps agree on the sign at their node. */
+static void slope(const d*S,const d*X,const d*T,const d*N,d L,int j,const d*Q,d*g){
+  static const d b5[6]={1,5,10,10,5,1},b4[5]={1,4,6,4,1},b9[10]={1,9,36,84,126,126,84,36,9,1};
+  d h=(S[j+1]-S[j])*L,k=(S[j+1]-S[j])*h;
+  for(int i=0;i<10;i++)g[i]=0;
+  for(int q=0;q<2;q++){
+    d x0=X[3*j+q]-Q[q],x1=X[3*j+3+q]-Q[q],v0=h*T[3*j+q],v1=h*T[3*j+3+q],a0=k*N[2*j+q],a1=k*N[2*j+2+q];
+    d P[6]={x0,x0+v0/5,x0+2*v0/5+a0/20,x1-2*v1/5+a1/20,x1-v1/5,x1};
+    d V[5]={v0,5*(P[2]-P[1]),5*(P[3]-P[2]),5*(P[4]-P[3]),v1};
+    for(int a=0;a<6;a++)for(int b=0;b<5;b++)g[a+b]-=P[a]*b5[a]*V[b]*b4[b];}
+  for(int i=0;i<10;i++)g[i]/=b9[i];
 }
+/* All local minima in f of the distance from Q to one step: the roots where g goes from + to -. The number of sign changes
+ * of the Bernstein coefficients bounds the number of roots, and is exact when it is 0 or 1; otherwise the interval is halved.
+ * A single root is then found by Newton steps that never leave its bracket. Returns their number (at most 5). */
+static int minima(const d*c,const d*Q,const d*g,d lo,d hi,d*out,int n){
+  int ch=0;d last=0;
+  for(int i=0;i<10;i++)if(g[i]!=0){if(last*g[i]<0)ch++;last=g[i];}
+  if(ch==0||n>=5)return n;
+  if(ch==1){
+    if(last>0)return n;                                  /* - to +: a maximum */
+    d f=(lo+hi)/2;
+    for(int it=0;it<60;it++){
+      d o[2],v[2],a[2];at(c,f,o,v,a);d ex=Q[0]-o[0],ey=Q[1]-o[1],G=ex*v[0]+ey*v[1],H=v[0]*v[0]+v[1]*v[1]-ex*a[0]-ey*a[1];
+      if(G>0)lo=f;else hi=f;
+      d x=H>0?f+G/H:lo-1;
+      if(!(x>lo&&x<hi))x=(lo+hi)/2;
+      d e=fabs(x-f);f=x;if(e<1e-12)break;}
+    out[n]=f;return n+1;}
+  if(hi-lo<1e-9){out[n]=(lo+hi)/2;return n+1;}           /* roots that coincide */
+  d l[10],r[10];memcpy(r,g,sizeof r);l[0]=r[0];
+  for(int k=1;k<10;k++){for(int i=0;i<10-k;i++)r[i]=(r[i]+r[i+1])/2;l[k]=r[0];}
+  d m=(lo+hi)/2;n=minima(c,Q,l,lo,m,out,n);
+  /* the root may be the midpoint itself */
+  if(l[9]==0&&l[8]>0&&r[1]<0&&n<5)out[n++]=m;
+  return minima(c,Q,r,m,hi,out,n);
+}
+int step_minima(const d*S,const d*X,const d*T,const d*N,d L,const d*Q,d*out){   /* for the tests: one step, S[2],X[6],T[6],N[4] */
+  d c[12],g[10];quintic(S,X,T,N,L,0,c);slope(S,X,T,N,L,0,Q,g);return minima(c,Q,g,0,1,out,0);}
 /* mode 0: points matched at equal fractions of projected length, 2K residuals.
  * mode 1: signed normal distance of each input point to the projected curve, plus
  *         tangential residuals at both ends (K+2 residuals).
@@ -127,32 +149,30 @@ static int residual(const d*p,int M,const d*Q,const d*u,int K,int mode,d*r){
     d o[2],co[12];
     if(mode==0){d v[2],a[2];quintic(S,X,T,N,L,j,co);at(co,f,o,v,a);r[m++]=o[0]-Q[2*i];r[m++]=o[1]-Q[2*i+1];}
     else{
-      /* Closest projected point within NS/10 steps of the current match; the window keeps points
-       * at a crossing on their own branch. Where the curve runs nearly along the view direction the
-       * drawing turns back on itself within one or two steps, so the nearest node may lie on the
-       * wrong branch. Each step (a quarter of it where the drawing is slow) gives one foot point, and
-       * the foot (or window end) with the smallest score wins: squared distance + (PT * shift along the drawing)^2.
-       * A step is skipped only if a lower bound of its score is no better than the best score: a
+      /* Candidates are all local minima of the distance to the projected curve within NS/10 steps of the current
+       * match, and the ends of this window where the distance still decreases outwards; the window keeps points at a
+       * crossing on their own branch. The candidate with the smallest score is used: squared distance + (PT * shift
+       * along the drawing)^2. A step is skipped only if a lower bound of its score is no better than the best score: a
        * step of length h whose ends are at distances D0, D1 contains no point closer than
        * (D0+D1-h)/2, and its shift is at least that of its nearer end (0 if it contains the match). */
       int lo=j-NS/10,hi=j+NS/10,b=j;if(lo<0)lo=0;if(hi>NS)hi=NS;d bd=1e300,cost=1e300,val=0;W[i]=0;
       for(int c=lo;c<=hi;c++){D[c]=hypot(X[3*c]-Q[2*i],X[3*c+1]-Q[2*i+1]);if(D[c]<bd){bd=D[c];b=c;}}
       if(b==hi)b--;
-      for(int c=lo-1;c<hi;c++){
-        int e=c<lo?b:c;if(e==b&&c>=lo)continue;          /* start next to the nearest node */
-        d h=(S[e+1]-S[e])*L,low=(D[e]+D[e+1]-h)/2,off=(g<U[e]?U[e]-g:g>U[e+1]?g-U[e+1]:0)/U[NS];
-        if(low<0)low=0;
-        if(low*low+PT*PT*off*off>=cost)continue;
-        d n0=T[3*e]*T[3*e]+T[3*e+1]*T[3*e+1],n1=T[3*e+3]*T[3*e+3]+T[3*e+4]*T[3*e+4];
-        int parts=n0<0.09||n1<0.09?4:1;quintic(S,X,T,N,L,e,co);
-        for(int w=0;w<parts;w++){
-          d f0=(w+0.5)/parts,ff,va;int open;
-          if(parts==1){f0=((Q[2*i]-X[3*e])*T[3*e]+(Q[2*i+1]-X[3*e+1])*T[3*e+1])/(h*n0);if(f0<0)f0=0;if(f0>1)f0=1;}
-          d dd=foot(co,Q+2*i,(d)w/parts,(w+1.0)/parts,f0,&ff,&va,&open),sh=(U[e]+ff*(U[e+1]-U[e])-g)/U[NS];
-          if(open&&!(e==lo&&ff<0.5&&w==0)&&!(e==hi-1&&ff>0.5&&w==parts-1))continue;   /* the foot is in a neighbour */
-          if(dd+PT*PT*sh*sh<cost){cost=dd+PT*PT*sh*sh;W[i]=sh;val=va;}
+      for(int c=lo-1;c<=hi;c++){
+        int e=c<lo?b:c;if((e==b&&c>=lo)||(e==hi&&cost<1e300))continue;   /* start next to the nearest node */
+        d ff[7],G[10];int n=0;
+        if(e==hi){e=b;ff[n++]=D[b]<=D[b+1]?0:1;quintic(S,X,T,N,L,e,co);}   /* no minimum (rounding): the nearest node */
+        else{
+          d h=(S[e+1]-S[e])*L,low=(D[e]+D[e+1]-h)/2,off=(g<U[e]?U[e]-g:g>U[e+1]?g-U[e+1]:0)/U[NS];
+          if(low<0)low=0;
+          if(low*low+PT*PT*off*off>=cost)continue;
+          quintic(S,X,T,N,L,e,co);slope(S,X,T,N,L,e,Q+2*i,G);n=minima(co,Q+2*i,G,0,1,ff,0);
+          if(e==lo&&G[0]<=0)ff[n++]=0;
+          if(e==hi-1&&G[9]>=0)ff[n++]=1;}
+        for(int w=0;w<n;w++){
+          d v[2],a[2];at(co,ff[w],o,v,a);d ex=Q[2*i]-o[0],ey=Q[2*i+1]-o[1],sh=(U[e]+ff[w]*(U[e+1]-U[e])-g)/U[NS],sc=ex*ex+ey*ey+PT*PT*sh*sh;
+          if(sc<cost){cost=sc;W[i]=sh;val=(ey*v[0]-ex*v[1])/(hypot(v[0],v[1])+1e-300);}
         }}
-      if(cost>1e299)val=bd;
       r[m++]=val;
       if(i==0||i==K-1){int e=i?NS:0;d ex=T[3*e],ey=T[3*e+1],en=hypot(ex,ey)+1e-12;
         r[m++]=((Q[2*i]-X[3*e])*ex+(Q[2*i+1]-X[3*e+1])*ey)/en;}
@@ -160,7 +180,7 @@ static int residual(const d*p,int M,const d*Q,const d*u,int K,int mode,d*r){
   }
   if(mode)for(int i=0;i<K;i++)r[m++]=PT*W[i];
   /* weak priors: keep |k|,|t| finite, segment lengths balanced */
-  for(int i=0;i<2*M+2;i++){d a=fabs(p[i])-60;r[m++]=(a>0?1e-2*a:0)+PRIOR*p[i];}
+  for(int i=0;i<2*M+2;i++){d a=fabs(p[i])-60;r[m++]=(a>0?copysign(1e-2*a,p[i]):0)+PRIOR*p[i];}
   d mw=0;for(int i=0;i<M;i++)mw+=p[2*M+2+i]/M;
   for(int i=0;i<M;i++){d a=fabs(p[2*M+2+i]-mw)-1.5;r[m++]=a>0?1e-1*a:0;}
   r[m++]=1e-3*mw;r[m++]=PL*(p[3*M+2]-PL0);

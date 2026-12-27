@@ -1,11 +1,22 @@
 # Comparison of the new solver with older methods
 
-Test curves: seed 20270105. The older methods were not tuned on them. The solver was not tuned on them either, but it was revised once after six of the exact multi-segment curves (12, 36, 43, 47, 60, 94), on which the first version returned an extra segment, had been examined. Tuning curves: seed 777. All errors are RMS distances in % of the 3D curve length, up to the mirror image.
-- **Position error**: as before; the depth offset is free.
-- **Shape error**: what is left after the best 3D rotation, shift and mirror flip, no rescaling (checked against a brute-force optimiser).
-- Errors near 0.0001 % are the resolution of the measurement, not of the solver.
+## Fresh evaluation (the numbers in the paper)
+`PROTOCOL.md` was fixed before the run, and `FROZEN.txt` holds the checksums of the solver, the older methods and the scripts (`sha256sum -c comparison/FROZEN.txt` from the repository root). The seed is computed from the solver files. `fresh_curves.py` makes the curves, `run_fresh.sh` runs everything, `fresh_summary.py` prints every number (`fresh/summary-all.txt`), and `fresh/*.csv` has every curve. All errors are RMS distances in % of the 3D curve length, up to the mirror image.
+- **Position error**: the depth offset is free. **Shape error**: what is left after the best 3D rotation, shift and mirror flip, no rescaling. Errors near 0.0001 % are the resolution of the measurement.
 
-`tables.txt` has every number, `results/*.csv` every curve.
+Main findings (medians, position error):
+- **Exact drawings**: all 200 single spirals, 100 curves of 2-3 segments and 60 helices are recovered (largest error 0.0005 %) with the right number of segments. Older methods on spirals 8.8-10.5 %, no depth 11 %. Without its segment-by-segment search the solver misses by more than 1 % on 45 of the 100 curves of 2-3 segments, and reports all 45 as not converged.
+- **Short exact arcs**: 5 of 30 are more than 1 % off, the worst 10.7 %, all reported as converged.
+- **Noise, one spiral**: 0.22, 0.67 and 3.3 % at 0.1, 0.3 and 1 % noise.
+- **Noise, 2-3 segments**: 5.6 % at 0.1 % noise, and 56 of 100 are more than 5 % off.
+- **Helices**: better median than the 2016 method up to 0.3 % noise, worse at 1 %. The 2016 method has the lower 90th percentile at every noise level, but rare runaway fits (up to 867 %).
+- **Curves that are not spirals**: 12.8 %, worse than no depth (8.4 %) and than the tuned older methods, with no warning.
+- **Predicted error**: at 0.1 % noise, 1 of 86 single spirals with a prediction below 5 % is more than 5 % off, but 14 of 41 curves of 2-3 segments.
+
+Side checks: `side.py` (prior widths, Fréchet distance in the 2023 method), `raw.csv` and `smooth.csv` in `fresh/` (raw against smoothed input), `diag.py` (the version before and the frozen solver on old and new curves). `ablation.py` and `known_count.py` use the fresh curves and write to `extra/`.
+
+## Development data
+Seed 20270105, `compare.py`, `results/`, `report.py`, `tables.txt`. The solver was revised after some of these curves had been examined, so they are no fair test of it. `results/new_*.csv` are from the version before the last one (commit f0fdaea), except `new_hand.csv` (strokes without 3D truth), which is from the frozen solver. `sampling.py` (random spacing; tolerance of the noisy runs) and `proportional.py` (240 curves with torsion proportional to curvature) also use development curves, with the frozen solver. Tuning curves of the older methods: seed 777.
 
 ## Methods
 | Name in the tables | What it is |
@@ -29,16 +40,6 @@ All older methods are reimplementations. None of them is the original program. "
 Tuning grids and all their results are in `tuning/`. The new solver was not tuned here.
 
 ## Rerun
-Python 3 with numpy, scipy, matplotlib, and gcc. `sh run_new.sh`; `python3 compare.py 2023 results/old.csv <sets>`; `python3 compare.py free results/free.csv <sets>`; `python3 ablation.py`; then `report.py > tables.txt`. Run everything from inside this folder. The first run of the 2023 method builds its database of 1.4 million segments in the system's temporary folder. A set is written family:noise/count, for example sign:0.003/30.
+Python 3 with numpy, scipy, matplotlib, and gcc. Run everything from inside this folder: `sh run_fresh.sh`, `python3 side.py priors`, `python3 side.py frechet`, `python3 ablation.py`, `python3 known_count.py`, `python3 sampling.py`, `python3 proportional.py`. The first run of the 2023 method builds its database of 1.4 million segments in the system's temporary folder. A set is written family:noise/count, for example one:0.003/60.
 
-## Main findings (medians, position error)
-- **Exact drawings of spirals**: the new solver recovers all 200 single spirals and all 100 curves of 2-3 spirals (largest error 0.0004 %), always with the right number of segments. The tuned older methods stay around 9-11 %, about the same as a flat curve (11 %); the 2023 method as published (T = 0.2) is at 23-32 %. Without its segment-by-segment search the new solver misses by more than 1 % on 44 of the 100 curves of 2-3 spirals, and flags all 44 as not converged.
-- **Noise, one spiral**: 0.43 % at 0.1 % noise, 1.0 % at 0.3 %, 3.2 % at 1 %. The tails are long: 9, 18 and 28 of 60 curves are more than 5 % off. At 1 % noise it beats the free-form method on 73 % of the curves.
-- **Noise, 2-3 spirals**: 3.0 % already at 0.1 % noise, and 15 of 40 curves are more than 5 % off.
-- **Helices**: level with the 2016 method on exact drawings and at 0.3 % noise; at 1 % noise the 2016 method is better on 68 % of curves (0.81 % against 1.3 %). The 2016 method misses by more than 5 % on 6 of 60 exact helices, the new one on none. Means for the 2016 method under noise are dominated by single runaway curves, so use medians.
-- **Curves that are not spirals**: the new solver is WORSE (12 %) than a flat curve (9.7 %) and the 2023 method (9.6 %), and level with the free-form method (11 %). Its shape error is worse too (9.1 % against 6.8 % flat). It reports convergence on all 40 and predicts an error about 2.5 times too small.
-- **Predicted error** (actual divided by predicted, median): about 0.6-1.1 for noisy spirals and helices, but in the worst tenth the actual error is 1.3-2 times the prediction or more. For exact drawings both numbers are far below 0.1 %, so the ratio has no meaning.
-- **Hand-style strokes** (no 3D truth; new solver at tol 0.002): fit 0.06 % of length for the new solver with a median of 5 segments and no jumps at the joints; 0.40 % for 2023 coarse with 7 segments, 11 degree tangent jumps; 0.03 % for 2023 fine, with 79 pieces and 70 degree jumps; 0.08 % for free-form, which follows the drawing by construction.
-
-## Other scripts
-`sampling.py` (equal and random spacing of the input points), `known_count.py` (true number of segments given) and `proportional.py` (240 further exact curves with torsion proportional to curvature) write to `extra/`. `older_on_drawings.py ../hand-drawn/traced <out>` and `spring.py ../hand-drawn/spring/views <out>` run the older methods on the traced drawings and on the spring. `tune.py` and `tsum.py` made and summarised the tuning grids. `ablation.py` runs the new solver without its segment-by-segment search. `experiments.py` holds the generators of the test curves and the position error; its own command line is an earlier version of `compare.py`.
+`older_on_drawings.py ../hand-drawn/traced <out>` and `spring.py ../hand-drawn/spring/views <out>` run the older methods on the traced drawings and on the spring. `tune.py` and `tsum.py` made and summarised the tuning grids. `experiments.py` holds the generators of the development curves and the position error; its own command line is an earlier version of `compare.py`.

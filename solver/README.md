@@ -18,6 +18,7 @@ sols = reconstruct(pts, tol=2e-3)              # sketch: accept a misfit of 0.2 
 best = sols[0]
 s, xyz, tangent, curv_tors = best.sample(1000)
 best.converged, best.expected_error, best.probability, best.segments, best.ambiguous
+best.out_of_order     # neighbouring input points matched in the wrong order (many when the noise exceeds the point spacing)
 ```
 
 - `converged=False`: the drawing was not matched. Do not use the depth. Retry with another `seed` or a higher `restarts`.
@@ -40,12 +41,18 @@ best.converged, best.expected_error, best.probability, best.segments, best.ambig
 
 Each of these cured a fault of an earlier version.
 
-1. **Distance to the curve near sharp turns.** Where a spiral runs nearly along the view direction, its drawing turns back within one or two integration steps. The solver then measured the distance to the wrong branch, so even the true curve appeared not to fit. This caused both the extra segments and most false `converged=False`. Now all steps near the current match are searched (see 6), and the foot point is found by safeguarded Newton iteration on a quintic interpolant.
+1. **Distance to the curve near sharp turns.** Where a spiral runs nearly along the view direction, its drawing turns back within one or two integration steps. The solver then measured the distance to the wrong branch, so even the true curve appeared not to fit. This caused both the extra segments and most false `converged=False`. Now all steps near the current match are searched on a quintic interpolant (see 6).
 2. **Acceptance level under noise.** It is three standard deviations above the noise level. The noise estimate uses a clipped RMS and also works for rounded coordinates.
 3. **Sparse input.** Points were interpolated on the chords, off the curve, when there were 100 or fewer. Now the given points are used (below 15 points, chords are still used).
 4. **Ambiguous drawings.** See `ambiguous` above.
 5. **Unfinished fits.** A fit goes on while another round of 60 steps still lowers the misfit by more than 1 %. Cutting it off made the solver reject correct spirals and add segments.
-6. **Closest-point score.** Candidates are closest points within 12 integration steps of the current match, ranked by squared distance plus shift penalty; steps are skipped only by a lower bound of that same score.
-7. **Unneeded joints** are removed at the end if the shorter model still fits. `segments=` fixes the number of segments if it is known.
+6. **Closest-point search.** Candidates are all local minima of the distance within 12 of 128 integration steps of the current match, and the window ends where the distance still decreases outwards. On each step they are the roots of a polynomial of degree 9, separated by the sign changes of its Bernstein coefficients (halving the interval where there is more than one) and then found by bracketed Newton steps. They are ranked by squared distance plus a penalty on the shift. A step is skipped only if a lower bound of that score excludes it. A closest point outside the window is not found.
+7. **Penalty on extreme values.** Curvature and torsion above 60 radians for a curve of unit length cost extra. The penalty now has the sign of the value, so mirrored and reversed curves cost the same.
+8. **Unneeded joints** are removed at the end if the shorter model still fits. `segments=` fixes the number of segments if it is known.
 
-Known limits: with noise, a few drawings of one spiral still get a second segment (1 to 3 of 60, depending on the noise, in the comparison), and `expected_error` can be too small: in the worst tenth of noisy cases the real error is 1.3 to 2 times larger or more. Clean curves with several segments can still fail; `converged=False` marks them. Two clearly different spirals can have drawings that agree to about 5e-8 of the length, so even at `tol=1e-7` a wrong one is possible; use a smaller tolerance if the input is that accurate.
+Known limits (rates from the fresh evaluation in `../comparison`):
+- **Short arcs** can fail even without noise. On 5 of 30 exact arcs that turn by 22 to 90 degrees the result was more than 1 % off, all with `converged=True`.
+- **Several segments with noise**: at 0.1 % noise the median error is 5.6 % of the length, the number of segments is wrong on 39 of 100 curves, and `expected_error` is no reliable warning (14 of 41 results below 5 % were more than 5 % off).
+- **One spiral with noise** sometimes gets a second segment: 2 of 100 at 0.1 % noise, 1 of 60 at 0.3 %, 4 of 60 at 1 %.
+- `converged=True` only means that the drawing is matched. Clearly different spirals can have drawings that agree to about 5e-8 of the length, so even at `tol=1e-7` a wrong one is possible. Use a smaller tolerance if the input is that accurate.
+- If the original is not a piecewise Euler spiral, there is no warning.

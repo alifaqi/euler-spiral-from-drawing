@@ -48,8 +48,8 @@ def fig2():
 
 # ---------- 3: comparison
 def fig3():
-    R = [r for f in glob.glob(B+'/comparison/results/*.csv') for r in csv.DictReader(open(f)) if r['set'] != 'hand' and r['e3d']]
-    rows = [('One spiral, exact', 'sign positive'), ('One spiral, 0.1% noise', 'sign:0.001 positive:0.001'), ('One spiral, 0.3% noise', 'sign:0.003 positive:0.003'), ('One spiral, 1% noise', 'sign:0.01 positive:0.01'), ('2–3 segments, exact', 'piecewise'), ('2–3 segments, 0.1% noise', 'piecewise:0.001'), ('Helix, exact', 'helix'), ('Helix, 0.3% noise', 'helix:0.003'), ('Helix, 1% noise', 'helix:0.01'), ('Not a spiral, exact', 'spline')]
+    R = [r for f in ('clean', 'noise', 'spline', 'free', 'old') for r in csv.DictReader(open(f'{B}/comparison/fresh/{f}.csv'))]
+    rows = [('One spiral, exact', 'one'), ('One spiral, 0.1% noise', 'one:0.001'), ('One spiral, 0.3% noise', 'one:0.003'), ('One spiral, 1% noise', 'one:0.01'), ('2–3 segments, exact', 'piecewise'), ('2–3 segments, 0.1% noise', 'piecewise:0.001'), ('Helix, exact', 'helix'), ('Helix, 0.1% noise', 'helix:0.001'), ('Helix, 0.3% noise', 'helix:0.003'), ('Helix, 1% noise', 'helix:0.01'), ('Not a spiral, exact', 'spline')]
     M = [('flat', 'No depth', GR, 'o', 4.5, .3), ('2023 coarse', 'Dataset method (2023)', OR, 's', 4.5, .1), ('thesis free-form', 'Free-form method', '#0a9073', '^', 5, -.1), ('2016 helix', 'Helix method (2016)', INK, 'D', 4, -.3), ('new', 'This paper', BL, 'o', 6.5, 0)]
     fig, ax = plt.subplots(1, 2, figsize=(6.9, 3.5), sharey=True, sharex=True, gridspec_kw=dict(wspace=.06))
     for a, k, t in ((ax[0], 'e3d', '(a) Position error'), (ax[1], 'shape', '(b) Shape error')):

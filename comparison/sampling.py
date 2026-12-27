@@ -27,4 +27,4 @@ def job(a):
 import os
 if __name__ == "__main__":
     os.makedirs("extra", exist_ok=True)
-    pool.run(job, [(c, s, i) for c in COND for s, n in (('sign', 30), ('positive', 30), ('piecewise', 40)) for i in range(n)], 'extra/sampling.csv', 'condition set i e3d shape fit2d segments true_segments predicted converged time'.split())
+    pool.run(job, [(c, s, i) for c in (sys.argv[1:] or COND) for s, n in (('sign', 30), ('positive', 30), ('piecewise', 40)) for i in range(n)], 'extra/sampling.csv', 'condition set i e3d shape fit2d segments true_segments predicted converged time'.split())

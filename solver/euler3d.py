@@ -26,6 +26,7 @@ _c.library.argtypes = [_D, _i, _i, _F]
 _c.set_prior.argtypes = [ctypes.c_double] * 4
 _c.set_flat.argtypes = [_i]
 _c.residuals.argtypes = [_D, _i, _D, _D, _i, _i, _D]
+_c.step_minima.argtypes = [_D, _D, _D, _D, ctypes.c_double, _D, _D]
 _c.scan.argtypes = [_F, _i, _i, _F, _F, _F]
 
 
@@ -139,6 +140,7 @@ class Solution:
     converged: bool         # False: the fit did not reach the tolerance, do not trust the depth
     ambiguous: str = ''     # 'line', 'arc' or 'flat spiral': the drawing is one of these within its
                             # uncertainty, so infinitely many spirals share it (see _family)
+    out_of_order: int = 0   # neighbouring input points whose closest points on the curve are in the wrong order
     def sample(self, n=1024): return curve(self.params, self.segments, n)
     def mirrored(self, n=1024): return self.sample(n)[1] * [1, 1, -1]
 
@@ -221,8 +223,10 @@ def reconstruct(points, tol=5e-4, noise=0.0, max_segments=8, starts=192, beam=8,
             if done(): break
         if done(): break
     P, r, M = best
+    P, r = fwd.finish(P, r, M)
     while r[0] <= goal and M > least:                     # drop joints that are not needed
-        A, x = fwd.solve(np.array([_merge(p, M, i) for p in P for i in range(1, M)]), M - 1)
+        A = np.array([_merge(p, M, i) for p in P for i in range(1, M)])
+        A, x = _distinct(*fwd.finish(*fwd.fit(A, M - 1, 1, 60), M - 1, goal=goal), M - 1, beam)
         if not len(A) or x[0] > goal: break
         best = P, r, M = A, x, M - 1
     flat, kind = fwd.flat(M, r[0])
@@ -250,8 +254,9 @@ def reconstruct(points, tol=5e-4, noise=0.0, max_segments=8, starts=192, beam=8,
         if any(np.sqrt(d2[j]) < 0.02 for j in used): continue     # same shape as one already listed
         used.append(i); L = np.exp(p[3 * M + 2]); e = np.sqrt((w * (np.array([a[4] for a in pool]) ** 2 + d2)).sum()) / L
         near = w[np.sqrt(d2) < 0.02].sum()
+        wrong = fwd.out_of_order(p, M)
         p = p.copy(); p[3 * M + 2] += np.log(scale); p[3 * M + 7:] = p[3 * M + 7:] * scale + org
-        out.append(Solution(p, M, float(x), float(near), float(e), bool(x <= goal), kind))
+        out.append(Solution(p, M, float(x), float(near), float(e), bool(x <= goal), kind, wrong))
     return out
 
 
@@ -286,6 +291,11 @@ class _Problem:
             todo = todo[better]
         o = np.argsort(r); return P[o], r[o]
 
+    def out_of_order(self, p, M):
+        K = len(self.Q); r = np.zeros(2 * K + 80); _c.set_prior(0, 0, 0, 1.0)
+        _c.residuals(np.ascontiguousarray(p), M, self.Q, self.u, K, 1, r)
+        return int((np.diff(self.u + r[K + 2:2 * K + 2]) < -1e-9).sum())
+
     def laplace(self, p, M, sig):
         """log evidence of this solution, its RMS 3D standard error, and the curve"""
         self._prior(); K = len(self.Q)
@@ -310,6 +320,7 @@ class _Problem:
         n = len(p) - 1                                    # the quaternion norm is not a real parameter
         B = np.array(A).T @ V[:n].T / S[:n]
         occam = -(M - 1) * (2 * np.log(PRIOR_STD) + np.log(0.7))   # prior volume of the 3 numbers per extra segment
+        occam -= np.log(M) / 2                            # the mean log length is not a real parameter: undo its term in S
         return misfit + occam - np.log(S[:n]).sum(), np.sqrt((B ** 2).sum() / 200), X(p)
 
 
