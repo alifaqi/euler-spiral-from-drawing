@@ -89,3 +89,27 @@ def cost(k, t):                                           # only the residuals o
     m = euler3d._c.residuals(p, 1, Q, np.linspace(0, 1, 20), 20, 1, r); return (r[42:46] ** 2).sum()
 assert np.isclose(cost([70, 80], [65, -90]), cost([-70, -80], [-65, 90])) and np.isclose(cost([70, 80], [65, -90]), cost([70, 80], [-65, 90]))
 print('closest points and penalties: ok')
+
+# 2026-12-27: the point-order count must use the matches of the fit. Drawings with small loops, where a point
+# near a crossing has a candidate on each branch; compared with a dense scan of the curve.
+def scan(p, Q, u, sigma, n=128 * 400):
+    """shift of the best local minimum of the distance within 12 of 128 steps, by brute force"""
+    s, X, T, _ = euler3d.curve(p, 1, n); X = X[:, :2]; U = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; U /= U[-1]; out, two = [], 0
+    for q, v in zip(Q, u):
+        j = min(int(np.searchsorted(U, v, 'right') - 1) // 400, 127); a, b = max(j - 12, 0) * 400, min(j + 12, 128) * 400
+        d = ((X[a:b + 1] - q) ** 2).sum(1); m = np.flatnonzero((np.r_[np.inf, d[:-1]] >= d) & (np.r_[d[1:], np.inf] >= d)); h = U[a + m] - v
+        out.append(h[np.argmin(d[m] + (sigma / euler3d.FRACTION_STD * h) ** 2)]); two += len(m) > 1
+    return np.array(out), two
+
+
+changed = 0
+for i in range(6):
+    k = g.uniform(55, 70); p = np.r_[k, k, np.ones(2) * k * g.uniform(.15, .3), 0, 0, 1, 0, 0, 0, 0, 0]; q = np.r_[1, .8, 0, 0] + g.normal(size=4) * .1; p[6:10] = q / np.linalg.norm(q)
+    X = euler3d.curve(p, 1, 4096)[1][:, :2]; p[5] -= np.log(np.linalg.norm(np.diff(X, axis=0), axis=1).sum()); X = euler3d.curve(p, 1, 128 * 400)[1][:, :2]
+    U = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; U /= U[-1]; u = np.linspace(0, 1, 200); sigma = 3e-3
+    Q = np.stack([np.interp(u, U, c) for c in X.T], 1) + g.normal(size=(200, 2)) * sigma; P = euler3d._Problem(Q, Q, u, sigma, sigma, 8)
+    ref, two = scan(p, Q, u, sigma); h = P.shifts(p, 1); assert two > 50 and np.quantile(abs(h - ref), .98) < 1e-3, (i, two, np.sort(abs(h - ref))[-5:])
+    assert abs(P.out_of_order(p, 1) - (np.diff(u + ref) < -1e-9).sum()) <= 2
+    changed += (abs(scan(p, Q, u, euler3d.FRACTION_STD)[0] - ref) > 1e-3).sum()      # weight 1, as the count used before
+assert changed > 20, changed
+print('point order: ok')

@@ -1,6 +1,6 @@
 # Fresh evaluation, fixed before the run (2026-12-27)
 
-The curves of seed 20270105 and those of `proportional.py` are now development data: some were examined while the solver was revised. The solver, the settings, the older methods and the rules below were frozen first; `FROZEN.txt` holds the checksums. The seed is the start of the SHA-256 of the two solver files, so it could not be chosen.
+The curves of seed 20270105 and those of `proportional.py` are now development data: some were examined while the solver was revised. The solver, the settings, the older methods and the rules below were frozen first; `FROZEN.txt` holds the checksums. The seed is the start of the SHA-256 of the two solver files, so the curves are reproducible. (Wording corrected after the run; it said that the seed could not be chosen, which a checksum does not prove.)
 
 **Input.** 200 points at equal steps of projected length, computed on the exact curve, for exact and noisy drawings alike. The new solver uses all 200. Noise: independent, Gaussian, in each coordinate, in units of the drawing length. No curve is used in two sets or at two noise levels.
 

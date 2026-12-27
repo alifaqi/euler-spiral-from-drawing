@@ -1,0 +1,17 @@
+one:0.001        n=100 largest change of e3d 0.0e+00 | pairs 19900: corrected 11 (0.06 %), old way 27 (0.14 %), stored 27 | curves with any 9, max per curve 3
+helix:0.001      n=40 largest change of e3d 0.0e+00 | pairs 7960: corrected 8 (0.10 %), old way 9 (0.11 %), stored 9 | curves with any 4, max per curve 3
+one:0.01         n=58 largest change of e3d 0.0e+00 | pairs 11542: corrected 4190 (36.30 %), old way 4186 (36.27 %), stored 4186 | curves with any 58, max per curve 82
+helix:0.01       n=40 largest change of e3d 0.0e+00 | pairs 7960: corrected 2911 (36.57 %), old way 2903 (36.47 %), stored 2903 | curves with any 40, max per curve 80
+piecewise:0.001  n=100 largest change of e3d 0.0e+00 | pairs 19900: corrected 11 (0.06 %), old way 26 (0.13 %), stored 26 | curves with any 9, max per curve 2
+one:0.0001       n=60 largest change of e3d 0.0e+00 | pairs 11940: corrected 1 (0.01 %), old way 21 (0.18 %), stored 21 | curves with any 1, max per curve 1
+one:0.003        n=60 largest change of e3d 0.0e+00 | pairs 11940: corrected 1425 (11.93 %), old way 1422 (11.91 %), stored 1422 | curves with any 60, max per curve 36
+helix:0.003      n=39 largest change of e3d 0.0e+00 | pairs 7761: corrected 939 (12.10 %), old way 929 (11.97 %), stored 929 | curves with any 39, max per curve 33
+0.0001 corrected 0.01 %, before 0.18 %
+0.001 corrected 0.06 %, before 0.13 %
+0.003 corrected 12.00 %, before 11.93 %
+0.01 corrected 36.41 %, before 36.35 %
+one:0.003 60 | raw med 0.67 p90 13.3 worst 25.5 >5: 13 | only stage 2 smoothed med 10.6 p90 18.7 worst 29.3 >5: 53 | old test med 10.6 p90 19.2 worst 29.1 >5: 51 | worse than raw on 55 | segments raw Counter({'1': 59, '2': 1}) smoothed Counter({'4': 58, '1': 1, '2': 1}) conv 60 flag 0
+helix:0.003 40 | raw med 0.38 p90 4.01 worst 14 >5: 4 | only stage 2 smoothed med 7.89 p90 19.4 worst 28.8 >5: 25 | old test med 5.46 p90 19.2 worst 28.9 >5: 20 | worse than raw on 37 | segments raw Counter({'1': 40}) smoothed Counter({'4': 31, '1': 4, '2': 3, '3': 2}) conv 40 flag 1
+piecewise:0.001 40 | raw med 6.08 p90 18.9 worst 43.7 >5: 23 | only stage 2 smoothed med 8.31 p90 18.6 worst 33 >5: 27 | old test med 6.55 p90 19.1 worst 33.3 >5: 25 | worse than raw on 25 | segments raw Counter({'2': 20, '3': 12, '4': 5, '1': 3}) smoothed Counter({'4': 40}) conv 40 flag 0
+piecewise exact 100 change 0.0 joints: n 100 med 1.3e-06 p90 6.3e-06 worst 3.5e-05 >0.1: 0 [1.20159145e-05 1.21025945e-05 1.50783446e-05 1.63218567e-05
+ 3.47674808e-05] ooo 0

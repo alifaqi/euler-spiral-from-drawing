@@ -1,10 +1,11 @@
 """Curves of the fresh evaluation. Every drawing has 200 points at equal steps of projected length, computed on the exact curve.
 curve(set, i) with set = family or family:noise. No curve is used in two sets. The seed is taken from the frozen solver files,
-so it could not be chosen after seeing results."""
+so the curves are reproducible."""
 import hashlib, os, numpy as np, experiments as E
 from scipy.integrate import solve_ivp
-_s = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'solver')
-SEED = int(hashlib.sha256(b''.join(open(os.path.join(_s, f), 'rb').read() for f in ('euler3d.c', 'euler3d.py'))).hexdigest()[:8], 16)
+# first 32 bits of the SHA-256 of euler3d.c + euler3d.py as frozen before the evaluation (checksums in FROZEN.txt); written out since the
+# diagnostic out_of_order in euler3d.py was corrected afterwards
+SEED = 2905088835
 N = 200; pi = np.pi
 MAIN = ['one', 'piecewise', 'helix', 'spline']
 HARD = ['near axis', 'short', 'fold', 'crossing', 'proportional', 'one sign change']

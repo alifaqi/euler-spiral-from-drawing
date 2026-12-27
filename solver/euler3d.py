@@ -292,9 +292,15 @@ class _Problem:
         o = np.argsort(r); return P[o], r[o]
 
     def out_of_order(self, p, M):
-        K = len(self.Q); r = np.zeros(2 * K + 80); _c.set_prior(0, 0, 0, 1.0)
-        _c.residuals(np.ascontiguousarray(p), M, self.Q, self.u, K, 1, r)
-        return int((np.diff(self.u + r[K + 2:2 * K + 2]) < -1e-9).sum())
+        """Pairs of neighbouring input points matched in the wrong order, for the matches that the fit itself uses:
+        the weight of the shift also decides which candidate is the match, so it must be the one of the fit."""
+        return int((np.diff(self.u + self.shifts(p, M)) < -1e-9).sum())
+
+    def shifts(self, p, M):
+        """How far each matched point lies from the point at the same length fraction, as a fraction of the length."""
+        K = len(self.Q); r = np.zeros(2 * K + 80); self._prior()
+        _c.residuals(np.ascontiguousarray(p, float), M, self.Q, self.u, K, 1, r)
+        return r[K + 2:2 * K + 2] * FRACTION_STD / self.noise
 
     def laplace(self, p, M, sig):
         """log evidence of this solution, its RMS 3D standard error, and the curve"""

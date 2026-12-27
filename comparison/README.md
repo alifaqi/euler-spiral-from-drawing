@@ -1,7 +1,7 @@
 # Comparison of the new solver with older methods
 
 ## Fresh evaluation (the numbers in the paper)
-`PROTOCOL.md` was fixed before the run, and `FROZEN.txt` holds the checksums of the solver, the older methods and the scripts (`sha256sum -c comparison/FROZEN.txt` from the repository root). The seed is computed from the solver files. `fresh_curves.py` makes the curves, `run_fresh.sh` runs everything, `fresh_summary.py` prints every number (`fresh/summary-all.txt`), and `fresh/*.csv` has every curve. All errors are RMS distances in % of the 3D curve length, up to the mirror image.
+`PROTOCOL.md` was fixed before the run, and `FROZEN.txt` holds the checksums of the solver, the older methods and the scripts as they were in commit b80264a (`git checkout b80264a`, then `sha256sum -c comparison/FROZEN.txt` from the repository root). Later, only the count of points matched in the wrong order was corrected in `euler3d.py`, which changes no fit, and the seed was written out in `fresh_curves.py`, so these two checksums no longer match. The seed was computed from the frozen solver files. `fresh_curves.py` makes the curves, `run_fresh.sh` runs everything, `fresh_summary.py` prints every number (`fresh/summary-all.txt`), and `fresh/*.csv` has every curve. All errors are RMS distances in % of the 3D curve length, up to the mirror image.
 - **Position error**: the depth offset is free. **Shape error**: what is left after the best 3D rotation, shift and mirror flip, no rescaling. Errors near 0.0001 % are the resolution of the measurement.
 
 Main findings (medians, position error):
@@ -10,12 +10,14 @@ Main findings (medians, position error):
 - **Noise, one spiral**: 0.22, 0.67 and 3.3 % at 0.1, 0.3 and 1 % noise.
 - **Noise, 2-3 segments**: 5.6 % at 0.1 % noise, and 56 of 100 are more than 5 % off.
 - **Helices**: better median than the 2016 method up to 0.3 % noise, worse at 1 %. The 2016 method has the lower 90th percentile at every noise level, but rare runaway fits (up to 867 %).
-- **Curves that are not spirals**: 12.8 %, worse than no depth (8.4 %) and than the tuned older methods, with no warning.
+- **Curves that are not spirals**: 12.8 %, worse than no depth (8.4 %) and than the tuned older methods. The solver has no test for this.
 - **Predicted error**: at 0.1 % noise, 1 of 86 single spirals with a prediction below 5 % is more than 5 % off, but 14 of 41 curves of 2-3 segments.
 
-The set called `fold` in the protocol and the files is seen along a tangent or 1 degree beside it. Its drawings have cusps, not folds in the sense of the paper, so the paper calls it "cusp".
+The set called `fold` in the protocol and the files is seen along a tangent (up to about 1e-7 radians) or 1 degree beside it. Its drawings have cusps or nearly so, not folds in the sense of the paper, so the paper calls it "near cusp". Drawings that fold back and retrace themselves were not tested.
 
-Side checks: `side.py` (widths of the priors and of the shift penalty, Fréchet distance in the 2023 method), `raw.csv` and `smooth.csv` in `fresh/` (raw against smoothed input), `diag.py` (the version before and the frozen solver on old and new curves). `ablation.py` and `known_count.py` use the fresh curves and write to `extra/`.
+Side checks: `side.py` (widths of the priors and of the shift penalty, Fréchet distance in the 2023 method), `raw.csv` in `fresh/` (older methods on raw input), `diag.py` (the version before and the frozen solver on old and new curves). `ablation.py` and `known_count.py` use the fresh curves and write to `extra/`.
+
+`recount.py` and `recount_summary.py` (results in `recount/`) rerun the noisy sets. They give the corrected count of points matched in the wrong order (the column `out_of_order` in `fresh/` holds the old count), the errors of the joint positions, and the test of smoothing in the paper, where only the points fitted by the second stage are smoothed. `smooth.csv` in `fresh/` is an earlier version of that test, in which the noise setting and the acceptance level changed as well.
 
 ## Development data
 Seed 20270105, `compare.py`, `results/`, `report.py`, `tables.txt`. The solver was revised after some of these curves had been examined, so they are no fair test of it. `results/new_*.csv` are from the version before the last one (commit f0fdaea), except `new_hand.csv` (strokes without 3D truth), which is from the frozen solver. `sampling.py` (random spacing; tolerance of the noisy runs) and `proportional.py` (240 curves with torsion proportional to curvature) also use development curves, with the frozen solver. Tuning curves of the older methods: seed 777.
