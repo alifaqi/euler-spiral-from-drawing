@@ -25,7 +25,7 @@ for a,n,s in rows:
 write('spread',o)
 # harder curves, exact and at 0.1 % noise
 o=[]
-for a,s in(('Near the axis','near axis'),('Short arc','short'),('Fold','fold'),('Self-crossing','crossing'),('$\\tau$ proportional to $\\kappa$','proportional'),('One sign change','one sign change')):
+for a,s in(('Near the axis','near axis'),('Short arc','short'),('Cusp','fold'),('Self-crossing','crossing'),('$\\tau$ proportional to $\\kappa$','proportional'),('One sign change','one sign change')):
     c=[]
     for q in(s,s+':0.001'): e=get(q,'new','e3d'); c.append(f'{f(np.median(e))} & {f(e.max())} & {(e>(5 if ":" in q else 1)).sum()}')
     o.append(f'{a} & {len(e)} & '+' & '.join(c)+' \\\\')

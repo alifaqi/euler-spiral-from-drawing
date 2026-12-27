@@ -6,14 +6,16 @@
 
 Main findings (medians, position error):
 - **Exact drawings**: all 200 single spirals, 100 curves of 2-3 segments and 60 helices are recovered (largest error 0.0005 %) with the right number of segments. Older methods on spirals 8.8-10.5 %, no depth 11 %. Without its segment-by-segment search the solver misses by more than 1 % on 45 of the 100 curves of 2-3 segments, and reports all 45 as not converged.
-- **Short exact arcs**: 5 of 30 are more than 1 % off, the worst 10.7 %, all reported as converged.
+- **Short exact arcs**: 5 of 30 are more than 1 % off, the worst 10.7 %, all reported as converged. The wrong spirals match the drawing to 2e-10 to 5e-8 of its length, within the tolerance of 1e-7; the true ones fit to about 1e-13.
 - **Noise, one spiral**: 0.22, 0.67 and 3.3 % at 0.1, 0.3 and 1 % noise.
 - **Noise, 2-3 segments**: 5.6 % at 0.1 % noise, and 56 of 100 are more than 5 % off.
 - **Helices**: better median than the 2016 method up to 0.3 % noise, worse at 1 %. The 2016 method has the lower 90th percentile at every noise level, but rare runaway fits (up to 867 %).
 - **Curves that are not spirals**: 12.8 %, worse than no depth (8.4 %) and than the tuned older methods, with no warning.
 - **Predicted error**: at 0.1 % noise, 1 of 86 single spirals with a prediction below 5 % is more than 5 % off, but 14 of 41 curves of 2-3 segments.
 
-Side checks: `side.py` (prior widths, Fréchet distance in the 2023 method), `raw.csv` and `smooth.csv` in `fresh/` (raw against smoothed input), `diag.py` (the version before and the frozen solver on old and new curves). `ablation.py` and `known_count.py` use the fresh curves and write to `extra/`.
+The set called `fold` in the protocol and the files is seen along a tangent or 1 degree beside it. Its drawings have cusps, not folds in the sense of the paper, so the paper calls it "cusp".
+
+Side checks: `side.py` (widths of the priors and of the shift penalty, Fréchet distance in the 2023 method), `raw.csv` and `smooth.csv` in `fresh/` (raw against smoothed input), `diag.py` (the version before and the frozen solver on old and new curves). `ablation.py` and `known_count.py` use the fresh curves and write to `extra/`.
 
 ## Development data
 Seed 20270105, `compare.py`, `results/`, `report.py`, `tables.txt`. The solver was revised after some of these curves had been examined, so they are no fair test of it. `results/new_*.csv` are from the version before the last one (commit f0fdaea), except `new_hand.csv` (strokes without 3D truth), which is from the frozen solver. `sampling.py` (random spacing; tolerance of the noisy runs) and `proportional.py` (240 curves with torsion proportional to curvature) also use development curves, with the frozen solver. Tuning curves of the older methods: seed 777.
