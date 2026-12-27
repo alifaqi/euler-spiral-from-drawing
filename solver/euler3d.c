@@ -89,8 +89,10 @@ static void at(const d*c,d f,d*o,d*v,d*a){   /* position, first and second deriv
     a[q]=2*c[2]+f*(6*c[3]+f*(12*c[4]+f*20*c[5]));}
 }
 /* Closest point to Q on one step, searched in f in [lo,hi] from f0: safeguarded Newton on
- * (Q-o).o'=0. Returns the squared distance; *ff is the foot, *val the signed normal distance. */
-static d foot(const d*c,const d*Q,d lo,d hi,d f,d*ff,d*val){
+ * (Q-o).o'=0. Returns the squared distance; *ff is the point found, *val the signed normal distance,
+ * *open is 1 if the distance still decreases across the end of [lo,hi], so that this is no foot. */
+static d foot(const d*c,const d*Q,d lo,d hi,d f,d*ff,d*val,int*open){
+  d a0=lo,b0=hi;
   d o[2],v[2],a[2],ex=0,ey=0;
   for(int it=0;;it++){
     at(c,f,o,v,a);ex=Q[0]-o[0];ey=Q[1]-o[1];
@@ -101,6 +103,7 @@ static d foot(const d*c,const d*Q,d lo,d hi,d f,d*ff,d*val){
     if(n>hi||n<lo)n=it<2?(n>hi?hi:lo):(lo+hi)/2;
     if(fabs(n-f)<1e-11)break;
     f=n;}
+  d g=(ex*v[0]+ey*v[1])/(v[0]*v[0]+v[1]*v[1]+1e-300);*open=(g>1e-7&&b0-f<1e-6)||(g<-1e-7&&f-a0<1e-6);
   d n=hypot(v[0],v[1])+1e-300;*ff=f;*val=(ey*v[0]-ex*v[1])/n;return ex*ex+ey*ey;
 }
 /* mode 0: points matched at equal fractions of projected length, 2K residuals.
@@ -124,26 +127,32 @@ static int residual(const d*p,int M,const d*Q,const d*u,int K,int mode,d*r){
     d o[2],co[12];
     if(mode==0){d v[2],a[2];quintic(S,X,T,N,L,j,co);at(co,f,o,v,a);r[m++]=o[0]-Q[2*i];r[m++]=o[1]-Q[2*i+1];}
     else{
-      /* Closest projected point in a window around the current match. Where the curve runs
-       * nearly along the view direction the drawing turns back on itself within one or two
-       * steps, so the nearest node may lie on the wrong branch. Every step that can still
-       * contain a closer point is searched: a step of length h whose ends are at distances
-       * D0, D1 contains no point closer than (D0+D1-h)/2. */
-      int lo=j-NS/10,hi=j+NS/10,b=j;if(lo<0)lo=0;if(hi>NS)hi=NS;d bd=1e300,best=1e300,cost=1e300,val=0;W[i]=0;
+      /* Closest projected point within NS/10 steps of the current match; the window keeps points
+       * at a crossing on their own branch. Where the curve runs nearly along the view direction the
+       * drawing turns back on itself within one or two steps, so the nearest node may lie on the
+       * wrong branch. Each step (a quarter of it where the drawing is slow) gives one foot point, and
+       * the foot (or window end) with the smallest score wins: squared distance + (PT * shift along the drawing)^2.
+       * A step is skipped only if a lower bound of its score is no better than the best score: a
+       * step of length h whose ends are at distances D0, D1 contains no point closer than
+       * (D0+D1-h)/2, and its shift is at least that of its nearer end (0 if it contains the match). */
+      int lo=j-NS/10,hi=j+NS/10,b=j;if(lo<0)lo=0;if(hi>NS)hi=NS;d bd=1e300,cost=1e300,val=0;W[i]=0;
       for(int c=lo;c<=hi;c++){D[c]=hypot(X[3*c]-Q[2*i],X[3*c+1]-Q[2*i+1]);if(D[c]<bd){bd=D[c];b=c;}}
       if(b==hi)b--;
       for(int c=lo-1;c<hi;c++){
         int e=c<lo?b:c;if(e==b&&c>=lo)continue;          /* start next to the nearest node */
-        d h=(S[e+1]-S[e])*L,low=(D[e]+D[e+1]-h)/2;if(low>0&&low*low>=best)continue;
+        d h=(S[e+1]-S[e])*L,low=(D[e]+D[e+1]-h)/2,off=(g<U[e]?U[e]-g:g>U[e+1]?g-U[e+1]:0)/U[NS];
+        if(low<0)low=0;
+        if(low*low+PT*PT*off*off>=cost)continue;
         d n0=T[3*e]*T[3*e]+T[3*e+1]*T[3*e+1],n1=T[3*e+3]*T[3*e+3]+T[3*e+4]*T[3*e+4];
         int parts=n0<0.09||n1<0.09?4:1;quintic(S,X,T,N,L,e,co);
         for(int w=0;w<parts;w++){
-          d f0=(w+0.5)/parts,ff,va;
+          d f0=(w+0.5)/parts,ff,va;int open;
           if(parts==1){f0=((Q[2*i]-X[3*e])*T[3*e]+(Q[2*i+1]-X[3*e+1])*T[3*e+1])/(h*n0);if(f0<0)f0=0;if(f0>1)f0=1;}
-          d dd=foot(co,Q+2*i,(d)w/parts,(w+1.0)/parts,f0,&ff,&va),sh=(U[e]+ff*(U[e+1]-U[e])-g)/U[NS];
-          if(dd<best)best=dd;
+          d dd=foot(co,Q+2*i,(d)w/parts,(w+1.0)/parts,f0,&ff,&va,&open),sh=(U[e]+ff*(U[e+1]-U[e])-g)/U[NS];
+          if(open&&!(e==lo&&ff<0.5&&w==0)&&!(e==hi-1&&ff>0.5&&w==parts-1))continue;   /* the foot is in a neighbour */
           if(dd+PT*PT*sh*sh<cost){cost=dd+PT*PT*sh*sh;W[i]=sh;val=va;}
         }}
+      if(cost>1e299)val=bd;
       r[m++]=val;
       if(i==0||i==K-1){int e=i?NS:0;d ex=T[3*e],ey=T[3*e+1],en=hypot(ex,ey)+1e-12;
         r[m++]=((Q[2*i]-X[3*e])*ex+(Q[2*i+1]-X[3*e+1])*ey)/en;}

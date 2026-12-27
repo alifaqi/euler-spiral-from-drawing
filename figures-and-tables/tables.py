@@ -13,3 +13,11 @@ for key,name in(('e3d','position'),('shape','shape')):
             t=f(med[m]); t=f'\\textbf{{{t}}}' if f(med[m])==f(best) else t; c.append(f'{t} ({f(np.percentile(V[m],90))})')
         o.append((('\\addlinespace ' if a and o else '')+f'{a} & {n} & {len(V["new"])} & '+' & '.join(c)+' \\\\'))
     open(f'table-{name}.tex','w').write('\n'.join(o)+'\n')
+# spread of the errors of this paper's solver: largest error, errors above 5 %, wrong segment counts, actual / predicted error
+def segs(r): return int(np.random.default_rng([20270105,2,int(r['i'])]).integers(2,4)) if r['set'].startswith('piecewise') else 1
+o=[]
+for a,n,s in rows:
+    q=[r for r in R if r['set'] in s.split() and r['method']=='new']; e=np.array([float(r['e3d']) for r in q]); z=e/np.array([float(r['predicted']) for r in q]); d=np.array([int(r['segments'])-segs(r) for r in q])
+    c='--' if a=='Not a spiral' else f'{(d>0).sum()} / {(d<0).sum()}'; z='--' if n=='exact' and a!='Not a spiral' else f'{np.median(z):.1f} ({np.percentile(z,90):.1f})'
+    o.append(('\\addlinespace ' if a and o else '')+f'{a} & {n} & {len(q)} & {f(np.median(e))} & {f(np.percentile(e,90))} & {f(e.max())} & {(e>5).sum()} & {c} & {z} \\\\')
+open('table-spread.tex','w').write('\n'.join(o)+'\n')

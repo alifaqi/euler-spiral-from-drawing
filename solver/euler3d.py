@@ -44,10 +44,10 @@ def resample(P, n):
     return np.stack([np.interp(np.linspace(0, u[-1], n), u, c) for c in P.T], 1)
 
 
-def fit_many(P, M, Q, u, mode, iters):
+def fit_many(P, M, Q, u, mode, iters, sort=True):
     P = np.ascontiguousarray(P, float).copy(); r = np.zeros(len(P))
     _c.fit_many(P, len(P), M, np.ascontiguousarray(Q, float), np.ascontiguousarray(u, float), len(Q), mode, iters, r)
-    o = np.argsort(r)
+    o = np.argsort(r) if sort else np.arange(len(r))
     return P[o], r[o]
 
 
@@ -89,6 +89,13 @@ def _split(p, M, i, f=0.5):
     return np.r_[mid(k), mid(t), w2, rest]
 
 
+def _merge(p, M, i):
+    """Same ends without the interior knot i."""
+    k, t, w, rest = p[:M + 1], p[M + 1:2 * M + 2], p[2 * M + 2:3 * M + 2].copy(), p[3 * M + 2:]
+    w[i - 1] = np.logaddexp(w[i - 1], w[i])
+    return np.r_[np.delete(k, i), np.delete(t, i), np.delete(w, i), rest]
+
+
 def _extend(p, M, ratio, jit):
     """Append a segment so the length grows by `ratio`, continuing k and t."""
     k, t, w, rest = p[:M + 1], p[M + 1:2 * M + 2], p[2 * M + 2:3 * M + 2], p[3 * M + 2:].copy()
@@ -117,6 +124,9 @@ def _distinct(P, r, M, k, tol=0.02):
 LEN_MEAN, LEN_STD = np.log(4 / np.pi), 0.25
 FRACTION_STD = 0.03  # how far a point may slide along the curve, as a fraction of its length
 PRIOR_STD = 15.0   # prior std of curvature and torsion for a curve of unit length (radians)
+
+
+ROUNDS = 20        # most extra rounds of 60 steps for a fit that is still improving
 
 
 @dataclass
@@ -157,10 +167,11 @@ def _smooth(Q, noise):
 
 
 def reconstruct(points, tol=5e-4, noise=0.0, max_segments=8, starts=192, beam=8, n_solutions=4, seed=0,
-                points_used=100, restarts=2):
+                points_used=100, restarts=2, segments=None):
     """points: (n,2) polyline. tol: accepted RMS as a fraction of the input length.
     noise: noise std as a fraction of the input length (0 = clean input), or "auto" to estimate it,
            which assumes independent noise on roughly evenly spaced points.
+    segments: the number of segments if it is known; otherwise it is found.
     Uses the fewest segments that reach tol, or the noise level within its statistical scatter. Returns solutions, most probable first."""
     rng = np.random.default_rng(seed); Q0 = np.asarray(points, float)
     auto = isinstance(noise, str)
@@ -182,41 +193,48 @@ def reconstruct(points, tol=5e-4, noise=0.0, max_segments=8, starts=192, beam=8,
     rev = _Problem(Q[::-1], sm[::-1], 1 - u[::-1], sigma, fwd.goal, beam)
     goal = fwd.goal; fwd.noisy = noise > 0
 
+    least = segments or 1; max_segments = segments or max_segments
     best, per_m = None, {}
     def consider(P, r, M):
         nonlocal best
         if len(P) and (M not in per_m or r[0] < per_m[M][1][0]): per_m[M] = (P, r)
-        if len(P) and (best is None or r[0] < best[1][0] and (best[1][0] > goal or M <= best[2])): best = (P, r, M)
+        if len(P) and (best is None or best[2] < least <= M or
+                       r[0] < best[1][0] and (best[1][0] > goal or M <= best[2])): best = (P, r, M)
+    def done(): return best[1][0] <= goal and best[2] >= least
     for attempt in range(restarts):
         n = starts * 2 ** attempt
         P, r = fwd.solve(_starts(sm, n, rng), 1); consider(P, r, 1)
-        if best[1][0] <= goal: break
+        if done(): break
         found = []
         for prob, back in ((fwd, False), (rev, True)):    # segment by segment, from either end
             new = [(_reverse(p, M) if back else p, M) for p, M in _sequential(prob, n, max_segments, rng)]
             for M in sorted({m for _, m in new}): consider(*fwd.solve(np.array([p for p, m in new if m == M]), M), M)
             found += new
-            if best[1][0] <= goal: break
-        if best[1][0] <= goal and noise == 0: break
+            if done(): break
+        if done() and noise == 0: break
         M = 1                                             # refinement: add knots to the best fits
-        while M < min(max_segments, best[2] if best[1][0] <= goal else max_segments):
+        while M < min(max_segments, best[2] if done() else max_segments):
             M += 1
             cand = [_split(p, M - 1, i, f) for p in P for i in range(M - 1) for f in (0.3, 0.5, 0.7)]
             cand += [p for p, m in found if m == M]
             P, r = fwd.solve(np.array(cand), M); consider(P, r, M)
-            if best[1][0] <= goal: break
-        if best[1][0] <= goal: break
+            if done(): break
+        if done(): break
     P, r, M = best
+    while r[0] <= goal and M > least:                     # drop joints that are not needed
+        A, x = fwd.solve(np.array([_merge(p, M, i) for p in P for i in range(1, M)]), M - 1)
+        if not len(A) or x[0] > goal: break
+        best = P, r, M = A, x, M - 1
     flat, kind = fwd.flat(M, r[0])
     if kind in ('arc', 'flat spiral'): return _family(flat[0], flat[1], flat[2], goal, n_solutions, scale, org, kind)
     sig = max(sigma, r[0]); pool = []
     def weigh(P, r, M):
-        P, r = _distinct(*fwd.fit(P, M, 1, 200), M, len(P))
+        P, r = _distinct(*fwd.finish(*fwd.fit(P, M, 1, 200), M), M, len(P))
         new = [(p, M, x) + fwd.laplace(p, M, sig) for p, x in zip(P, r)]
         pool.extend(new); return max(a[3] for a in new)
     if sigma > 1e-6:                                      # simpler models that narrowly missed the tolerance
         for m, (p, x) in per_m.items():
-            if m < M and x[0] <= 1.5 * goal: weigh(p, x, m)
+            if least <= m < M and x[0] <= 1.5 * goal: weigh(p, x, m)
     ev = weigh(P, r, M)
     # Bayesian model comparison: one more segment is accepted, or averaged in, on its evidence
     while sigma > 1e-6 and M < max_segments and best[1][0] <= goal:
@@ -246,14 +264,27 @@ class _Problem:
     def _prior(self, part=1.0):
         s = self.noise; _c.set_prior(s / PRIOR_STD, s / LEN_STD, LEN_MEAN + np.log(part), s / FRACTION_STD)
 
-    def fit(self, P, M, mode, iters, f=1.0):
+    def fit(self, P, M, mode, iters, f=1.0, sort=True):
         idx = self.u <= f + 1e-9; v = self.u[idx]; self._prior(v[-1])
-        return fit_many(P, M, (self.Q if mode else self.sm)[idx], v / v[-1], mode, iters)
+        return fit_many(P, M, (self.Q if mode else self.sm)[idx], v / v[-1], mode, iters, sort)
 
     def solve(self, P, M, f=1.0, iters=60):
         """equal-length matching first, then point-to-curve distances for the best ones"""
         P, r = _distinct(*self.fit(P, M, 0, iters, f), M, 3 * self.beam)
-        return _distinct(*self.fit(P, M, 1, iters, f), M, self.beam) if len(P) else (P, r)
+        if len(P): P, r = _distinct(*self.fit(P, M, 1, iters, f), M, self.beam)
+        # a slow fit that is cut off would be rejected and cost an unnecessary segment
+        return _distinct(*self.finish(P, r, M, f, self.goal), M, self.beam)
+
+    def finish(self, P, r, M, f=1.0, goal=0.0, iters=60):
+        """Continue fits as long as another round lowers the misfit by more than 1 %, or until one reaches the goal."""
+        todo = np.arange(len(P))
+        for _ in range(ROUNDS):
+            if not len(todo) or r.min() <= goal: break
+            Q, x = self.fit(P[todo], M, 1, iters, f, sort=False)
+            better = x < 0.99 * r[todo]; low = x < r[todo]
+            P[todo[low]], r[todo[low]] = Q[low], x[low]
+            todo = todo[better]
+        o = np.argsort(r); return P[o], r[o]
 
     def laplace(self, p, M, sig):
         """log evidence of this solution, its RMS 3D standard error, and the curve"""
@@ -313,8 +344,9 @@ class _Problem:
 def _family(p, M, rms, goal, count, scale, org, kind):
     """All 3D spirals whose drawing is the flat (piecewise) Euler spiral p of curvature K(u):
     curvature sin(a)^2 K and torsion sin(a) cos(a) K at 3D arc length s = u / sin(a), for any angle a
-    between the tangent and the view direction. For random view directions cos(a) is uniform in [0, 1],
-    so `count` equally probable members are returned, the one with the smallest expected error first."""
+    between the tangent and the view direction. `count` members at equally spaced quantiles of a uniform
+    prior on cos(a) are returned, the one with the smallest expected error first. The prior is a choice (a fixed
+    tangent seen from a random direction): the members show the range of solutions, they are not equally probable."""
     from scipy.spatial.transform import Rotation
     out = []; x = (np.arange(1000) + 0.5) / 1000          # cos(a) of the possible true curves
     for c in (np.arange(count) + 0.5) / count:

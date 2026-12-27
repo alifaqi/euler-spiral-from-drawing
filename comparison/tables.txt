@@ -1,8 +1,8 @@
 
 == one spiral
 thesis free-form       n=200 fail 0 | position med       9 mean   9.65 p90   16.4 <1%   0 <5%  20 | shape med     4.6 mean   5.59 p90   10.8 <1%   3 <5%  56 | new better: pos 100% shape 100% | fit 0.042 seg nan t 0.5s corner 15
-new                    n=200 fail 0 | position med 0.00011 mean 0.00012 p90 0.000206 <1% 100 <5% 100 | shape med 9.8e-05 mean 0.000103 p90 0.000174 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0058 seg 1.0 t 8.9s corner 1
-                       predicted: actual/pred med 2.55 p90 14.57 within 2x-low 45% | not converged 0 | converged and >1%: 0 | extra seg (>1) 2 | ambiguous 0 | best listed pos med 0.00011 shape 9.8e-05
+new                    n=200 fail 0 | position med 0.00011 mean 0.00012 p90 0.000206 <1% 100 <5% 100 | shape med 9.8e-05 mean 0.000103 p90 0.000174 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0058 seg 1.0 t 3.2s corner 1
+                       predicted: actual/pred med 2.55 p90 14.57 within 2x-low 45% | not converged 0 | converged and >1%: 0 | extra seg (>1) 0 | ambiguous 0 | best listed pos med 0.00011 shape 9.8e-05
 flat                   n=200 fail 0 | position med      11 mean   12.1 p90   19.7 <1%   0 <5%   6 | shape med     6.5 mean   7.13 p90   12.1 <1%   0 <5%  32 | new better: pos 100% shape 100% | fit 0.0058 seg 0.0 t 0.0s corner 11
 2023 published T       n=200 fail 0 | position med      23 mean   29.6 p90   57.7 <1%   0 <5%   6 | shape med      18 mean   23.3 p90     49 <1%   1 <5%  16 | new better: pos 100% shape 100% | fit 1.4 seg 1.1 t 0.1s corner 5
 2023 coarse            n=200 fail 0 | position med      10 mean   12.6 p90   22.2 <1%   0 <5%  10 | shape med     6.1 mean   7.87 p90     15 <1%   1 <5%  39 | new better: pos 100% shape 100% | fit 0.67 seg 3.2 t 0.2s corner 6
@@ -10,8 +10,8 @@ flat                   n=200 fail 0 | position med      11 mean   12.1 p90   19.
 
 == piecewise
 thesis free-form       n=100 fail 0 | position med     9.6 mean   9.74 p90   14.8 <1%   0 <5%  17 | shape med     5.7 mean   6.09 p90   9.98 <1%   1 <5%  44 | new better: pos 100% shape 100% | fit 0.046 seg nan t 0.5s corner 15
-new                    n=100 fail 0 | position med 0.00013 mean 0.00493 p90 0.000222 <1% 100 <5% 100 | shape med 0.00011 mean 0.00448 p90 0.000192 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0058 seg 2.6 t 25.4s corner 1
-                       predicted: actual/pred med 0.24 p90 2.30 within 2x-low 88% | not converged 0 | converged and >1%: 0 | extra seg (>1) 100 | ambiguous 0 | best listed pos med 0.00013 shape 0.00011
+new                    n=100 fail 0 | position med 0.00013 mean 0.000131 p90 0.000218 <1% 100 <5% 100 | shape med 0.00011 mean 0.000114 p90 0.000188 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0058 seg 2.5 t 25.2s corner 1
+                       predicted: actual/pred med 0.23 p90 2.22 within 2x-low 89% | not converged 0 | converged and >1%: 0 | extra seg (>1) 100 | ambiguous 0 | best listed pos med 0.00013 shape 0.00011
 flat                   n=100 fail 0 | position med      11 mean   12.4 p90   18.9 <1%   0 <5%   2 | shape med     6.8 mean   7.28 p90   12.9 <1%   0 <5%  23 | new better: pos 100% shape 100% | fit 0.0058 seg 0.0 t 0.0s corner 13
 2023 published T       n=100 fail 0 | position med      32 mean   36.6 p90     70 <1%   0 <5%   4 | shape med      25 mean     31 p90   60.9 <1%   0 <5%  14 | new better: pos 100% shape 100% | fit 1.7 seg 1.1 t 0.1s corner 5
 2023 coarse            n=100 fail 0 | position med      11 mean   13.8 p90   29.7 <1%   0 <5%   3 | shape med     7.2 mean    9.5 p90   19.2 <1%   0 <5%  25 | new better: pos 100% shape 100% | fit 0.71 seg 3.3 t 0.2s corner 6
@@ -19,27 +19,27 @@ flat                   n=100 fail 0 | position med      11 mean   12.4 p90   18.
 
 == helix
 thesis free-form       n=60 fail 0 | position med     5.4 mean   6.63 p90   13.6 <1%   0 <5%  45 | shape med     3.8 mean   4.71 p90   9.59 <1%   3 <5%  65 | new better: pos 100% shape 100% | fit 0.074 seg nan t 0.8s corner 17
-new                    n=60 fail 0 | position med 0.00017 mean 0.00267 p90 0.00026 <1% 100 <5% 100 | shape med 0.00017 mean 0.00134 p90 0.000254 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0057 seg 1.0 t 2.6s corner 0
-                       predicted: actual/pred med 9.91 p90 20.99 within 2x-low 22% | not converged 0 | converged and >1%: 0 | extra seg (>1) 1 | ambiguous 0 | best listed pos med 0.00017 shape 0.00017
+new                    n=60 fail 0 | position med 0.00017 mean 0.000162 p90 0.000254 <1% 100 <5% 100 | shape med 0.00016 mean 0.00015 p90 0.000241 <1% 100 <5% 100 | new better: pos   0% shape   0% | fit 0.0057 seg 1.0 t 1.0s corner 0
+                       predicted: actual/pred med 9.91 p90 20.99 within 2x-low 23% | not converged 0 | converged and >1%: 0 | extra seg (>1) 0 | ambiguous 0 | best listed pos med 0.00017 shape 0.00016
 flat                   n=60 fail 0 | position med     8.3 mean   9.24 p90   14.7 <1%   0 <5%  15 | shape med     6.3 mean   6.69 p90   10.6 <1%   0 <5%  33 | new better: pos 100% shape 100% | fit 0.0057 seg 0.0 t 0.0s corner 19
-2016 helix             n=60 fail 0 | position med 0.00021 mean   1.31 p90   4.17 <1%  83 <5%  90 | shape med 0.00014 mean  0.558 p90   1.57 <1%  87 <5%  97 | new better: pos  55% shape  40% | fit 0.0058 seg nan t 3.3s corner 0
-2016 helix, refined    n=60 fail 0 | position med 0.00018 mean   0.72 p90 0.00095 <1%  97 <5%  97 | shape med 0.00013 mean  0.393 p90 0.000644 <1%  97 <5%  97 | new better: pos  55% shape  37% | fit 0.0057 seg nan t 3.5s corner 0
+2016 helix             n=60 fail 0 | position med 0.00021 mean   1.31 p90   4.17 <1%  83 <5%  90 | shape med 0.00014 mean  0.558 p90   1.57 <1%  87 <5%  97 | new better: pos  55% shape  40% | fit 0.0058 seg nan t 1.2s corner 0
+2016 helix, refined    n=60 fail 0 | position med 0.00018 mean   0.72 p90 0.00095 <1%  97 <5%  97 | shape med 0.00013 mean  0.393 p90 0.000644 <1%  97 <5%  97 | new better: pos  57% shape  38% | fit 0.0057 seg nan t 1.3s corner 0
 2023 published T       n=60 fail 0 | position med      42 mean   44.8 p90   76.1 <1%   2 <5%   5 | shape med      37 mean   39.8 p90   70.1 <1%   3 <5%   8 | new better: pos 100% shape 100% | fit 2.2 seg 1.5 t 0.1s corner 4
 2023 coarse            n=60 fail 0 | position med       9 mean   11.2 p90   18.6 <1%   2 <5%  10 | shape med     6.6 mean   8.05 p90   13.4 <1%   3 <5%  18 | new better: pos 100% shape 100% | fit 0.41 seg 5.1 t 0.3s corner 8
 2023 fine              n=60 fail 0 | position med     7.5 mean   8.68 p90     14 <1%   0 <5%  10 | shape med     5.6 mean   6.32 p90   9.56 <1%   0 <5%  28 | new better: pos 100% shape 100% | fit 0.019 seg 79.0 t 6.2s corner 51
 
 == spline
 thesis free-form       n=40 fail 0 | position med      11 mean     11 p90   14.1 <1%   0 <5%   2 | shape med     8.5 mean    8.8 p90   12.1 <1%   0 <5%  15 | new better: pos  48% shape  48% | fit 0.075 seg nan t 0.5s corner 25
-new                    n=40 fail 0 | position med      12 mean   14.8 p90   29.9 <1%   0 <5%   5 | shape med     9.6 mean   11.2 p90   19.2 <1%   0 <5%  12 | new better: pos   0% shape   0% | fit 0.0092 seg 4.9 t 107.3s corner 2
-                       predicted: actual/pred med 2.41 p90 5.89 within 2x-low 35% | not converged 0 | converged and >1%: 40 | extra seg (>1) 40 | ambiguous 0 | best listed pos med 11 shape 8.3
-flat                   n=40 fail 0 | position med     9.7 mean   9.76 p90   14.2 <1%   0 <5%   8 | shape med     6.8 mean   6.62 p90   9.44 <1%   0 <5%  28 | new better: pos  40% shape  30% | fit 0.0058 seg 0.0 t 0.0s corner 80
-2023 published T       n=40 fail 0 | position med      47 mean   53.4 p90   89.2 <1%   0 <5%   0 | shape med      41 mean   47.7 p90     88 <1%   0 <5%   0 | new better: pos  90% shape  90% | fit 2.9 seg 1.2 t 0.1s corner 6
-2023 coarse            n=40 fail 0 | position med     9.6 mean     12 p90   21.2 <1%   0 <5%   5 | shape med     7.3 mean   9.12 p90   16.6 <1%   0 <5%  10 | new better: pos  40% shape  30% | fit 0.48 seg 6.3 t 0.3s corner 22
-2023 fine              n=40 fail 0 | position med     8.6 mean   8.68 p90   11.5 <1%   0 <5%  10 | shape med     6.6 mean    6.6 p90   9.34 <1%   0 <5%  28 | new better: pos  22% shape  25% | fit 0.019 seg 79.0 t 5.1s corner 53
+new                    n=40 fail 0 | position med      12 mean   13.9 p90   22.5 <1%   0 <5%   5 | shape med     9.1 mean   10.5 p90   16.3 <1%   0 <5%  15 | new better: pos   0% shape   0% | fit 0.0092 seg 4.8 t 108.4s corner 2
+                       predicted: actual/pred med 2.54 p90 6.77 within 2x-low 38% | not converged 0 | converged and >1%: 40 | extra seg (>1) 40 | ambiguous 0 | best listed pos med 10 shape 8.1
+flat                   n=40 fail 0 | position med     9.7 mean   9.76 p90   14.2 <1%   0 <5%   8 | shape med     6.8 mean   6.62 p90   9.44 <1%   0 <5%  28 | new better: pos  42% shape  30% | fit 0.0058 seg 0.0 t 0.0s corner 80
+2023 published T       n=40 fail 0 | position med      47 mean   53.4 p90   89.2 <1%   0 <5%   0 | shape med      41 mean   47.7 p90     88 <1%   0 <5%   0 | new better: pos  90% shape  92% | fit 2.9 seg 1.2 t 0.1s corner 6
+2023 coarse            n=40 fail 0 | position med     9.6 mean     12 p90   21.2 <1%   0 <5%   5 | shape med     7.3 mean   9.12 p90   16.6 <1%   0 <5%  10 | new better: pos  42% shape  35% | fit 0.48 seg 6.3 t 0.3s corner 22
+2023 fine              n=40 fail 0 | position med     8.6 mean   8.68 p90   11.5 <1%   0 <5%  10 | shape med     6.6 mean    6.6 p90   9.34 <1%   0 <5%  28 | new better: pos  25% shape  30% | fit 0.019 seg 79.0 t 5.1s corner 53
 
 == one spiral:0.0001
 thesis free-form       n=60 fail 0 | position med     8.1 mean   9.12 p90     15 <1%   0 <5%  20 | shape med     4.5 mean   5.09 p90   9.46 <1%   2 <5%  60 | new better: pos 100% shape 100% | fit 0.051 seg nan t 0.3s corner 13
-new                    n=60 fail 0 | position med   0.042 mean  0.255 p90  0.529 <1%  92 <5% 100 | shape med   0.024 mean  0.117 p90  0.235 <1%  98 <5% 100 | new better: pos   0% shape   0% | fit 0.011 seg 1.0 t 26.2s corner 1
+new                    n=60 fail 0 | position med   0.042 mean   0.24 p90  0.527 <1%  92 <5% 100 | shape med   0.024 mean  0.104 p90  0.235 <1%  98 <5% 100 | new better: pos   0% shape   0% | fit 0.011 seg 1.0 t 11.0s corner 1
                        predicted: actual/pred med 1.09 p90 1.84 within 2x-low 93% | not converged 0 | converged and >1%: 5 | extra seg (>1) 1 | ambiguous 0 | best listed pos med 0.042 shape 0.024
 flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7 <1%   0 <5%   8 | shape med     6.5 mean   6.81 p90   11.6 <1%   0 <5%  30 | new better: pos 100% shape 100% | fit 0.024 seg 0.0 t 0.0s corner 5
 2023 published T       n=60 fail 0 | position med      32 mean   32.5 p90   65.4 <1%   0 <5%   8 | shape med      23 mean   25.8 p90   52.3 <1%   2 <5%  20 | new better: pos 100% shape 100% | fit 1.3 seg 1.1 t 0.1s corner 5
@@ -47,80 +47,80 @@ flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7
 2023 fine              n=60 fail 0 | position med     9.1 mean   10.1 p90   16.5 <1%   0 <5%  13 | shape med       6 mean   6.54 p90   10.6 <1%   0 <5%  32 | new better: pos 100% shape 100% | fit 0.03 seg 79.0 t 5.7s corner 50
 
 == one spiral:0.001
-thesis free-form       n=60 fail 0 | position med     8.3 mean   9.49 p90   16.2 <1%   0 <5%  18 | shape med     4.5 mean   5.21 p90   9.22 <1%   0 <5%  58 | new better: pos  90% shape  93% | fit 0.1 seg nan t 0.3s corner 14
-new                    n=60 fail 0 | position med    0.43 mean    2.3 p90    8.2 <1%  68 <5%  85 | shape med    0.21 mean  0.995 p90   3.05 <1%  77 <5%  93 | new better: pos   0% shape   0% | fit 0.095 seg 1.0 t 21.7s corner 1
-                       predicted: actual/pred med 0.78 p90 1.86 within 2x-low 93% | not converged 0 | converged and >1%: 19 | extra seg (>1) 1 | ambiguous 0 | best listed pos med 0.4 shape 0.2
-flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7 <1%   0 <5%   8 | shape med     6.5 mean   6.81 p90   11.6 <1%   0 <5%  30 | new better: pos  92% shape  95% | fit 0.096 seg 0.0 t 0.0s corner 6
+thesis free-form       n=60 fail 0 | position med     8.3 mean   9.49 p90   16.2 <1%   0 <5%  18 | shape med     4.5 mean   5.21 p90   9.22 <1%   0 <5%  58 | new better: pos  88% shape  95% | fit 0.1 seg nan t 0.3s corner 14
+new                    n=60 fail 0 | position med    0.43 mean   2.47 p90     10 <1%  68 <5%  85 | shape med    0.21 mean  0.992 p90   3.04 <1%  77 <5%  93 | new better: pos   0% shape   0% | fit 0.095 seg 1.0 t 7.7s corner 1
+                       predicted: actual/pred med 0.73 p90 1.77 within 2x-low 95% | not converged 0 | converged and >1%: 19 | extra seg (>1) 2 | ambiguous 0 | best listed pos med 0.38 shape 0.2
+flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7 <1%   0 <5%   8 | shape med     6.5 mean   6.81 p90   11.6 <1%   0 <5%  30 | new better: pos  90% shape  95% | fit 0.096 seg 0.0 t 0.0s corner 6
 2023 published T       n=60 fail 0 | position med      32 mean   32.7 p90   65.4 <1%   0 <5%   8 | shape med      23 mean   26.1 p90   52.4 <1%   2 <5%  18 | new better: pos  88% shape  93% | fit 1.2 seg 1.1 t 0.1s corner 5
 2023 coarse            n=60 fail 0 | position med      10 mean   13.4 p90   29.5 <1%   0 <5%  12 | shape med       6 mean   8.23 p90   18.1 <1%   2 <5%  43 | new better: pos  92% shape  95% | fit 0.62 seg 3.0 t 0.2s corner 4
-2023 fine              n=60 fail 0 | position med     9.3 mean   10.6 p90   16.7 <1%   0 <5%   7 | shape med       6 mean    6.7 p90   11.2 <1%   0 <5%  32 | new better: pos  92% shape  93% | fit 0.098 seg 79.0 t 5.7s corner 53
+2023 fine              n=60 fail 0 | position med     9.3 mean   10.6 p90   16.7 <1%   0 <5%   7 | shape med       6 mean    6.7 p90   11.2 <1%   0 <5%  32 | new better: pos  90% shape  93% | fit 0.098 seg 79.0 t 5.7s corner 53
 
 == one spiral:0.003
-thesis free-form       n=60 fail 0 | position med     8.9 mean   9.35 p90   15.3 <1%   0 <5%  13 | shape med     4.7 mean   5.26 p90   9.24 <1%   2 <5%  58 | new better: pos  83% shape  83% | fit 0.21 seg nan t 0.3s corner 14
-new                    n=60 fail 0 | position med     1.1 mean   3.74 p90   9.42 <1%  48 <5%  72 | shape med    0.57 mean   1.87 p90   5.66 <1%  53 <5%  87 | new better: pos   0% shape   0% | fit 0.21 seg 1.0 t 15.8s corner 1
-                       predicted: actual/pred med 0.89 p90 2.08 within 2x-low 85% | not converged 0 | converged and >1%: 31 | extra seg (>1) 2 | ambiguous 1 | best listed pos med 0.99 shape 0.57
-flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7 <1%   0 <5%   8 | shape med     6.5 mean   6.81 p90   11.6 <1%   0 <5%  30 | new better: pos  92% shape  88% | fit 0.21 seg 0.0 t 0.0s corner 10
+thesis free-form       n=60 fail 0 | position med     8.9 mean   9.35 p90   15.3 <1%   0 <5%  13 | shape med     4.7 mean   5.26 p90   9.24 <1%   2 <5%  58 | new better: pos  82% shape  82% | fit 0.21 seg nan t 0.3s corner 14
+new                    n=60 fail 0 | position med       1 mean   3.98 p90   10.6 <1%  50 <5%  70 | shape med    0.57 mean   1.94 p90   5.83 <1%  55 <5%  83 | new better: pos   0% shape   0% | fit 0.21 seg 1.1 t 7.1s corner 1
+                       predicted: actual/pred med 0.63 p90 1.34 within 2x-low 97% | not converged 0 | converged and >1%: 30 | extra seg (>1) 3 | ambiguous 1 | best listed pos med 1 shape 0.56
+flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.7 <1%   0 <5%   8 | shape med     6.5 mean   6.81 p90   11.6 <1%   0 <5%  30 | new better: pos  90% shape  90% | fit 0.21 seg 0.0 t 0.0s corner 10
 2023 published T       n=60 fail 0 | position med      31 mean   32.7 p90   65.5 <1%   0 <5%   8 | shape med      23 mean   26.2 p90   55.7 <1%   2 <5%  20 | new better: pos  85% shape  83% | fit 0.96 seg 1.1 t 0.1s corner 5
 2023 coarse            n=60 fail 0 | position med      11 mean   13.3 p90   24.7 <1%   0 <5%  10 | shape med       6 mean   7.82 p90   15.5 <1%   2 <5%  33 | new better: pos  85% shape  82% | fit 0.52 seg 3.0 t 0.2s corner 5
 2023 fine              n=60 fail 0 | position med     9.3 mean   10.3 p90   16.8 <1%   0 <5%   8 | shape med     6.1 mean   6.52 p90   10.6 <1%   0 <5%  33 | new better: pos  88% shape  92% | fit 0.21 seg 79.0 t 6.7s corner 50
 
 == one spiral:0.01
-thesis free-form       n=60 fail 0 | position med     8.7 mean   9.32 p90   15.2 <1%   0 <5%  15 | shape med     4.8 mean   5.33 p90      9 <1%   0 <5%  58 | new better: pos  62% shape  68% | fit 0.26 seg nan t 0.4s corner 20
-new                    n=60 fail 0 | position med     6.4 mean   7.19 p90   14.9 <1%  10 <5%  40 | shape med     2.8 mean   3.63 p90   7.38 <1%  18 <5%  70 | new better: pos   0% shape   0% | fit 0.27 seg 1.1 t 11.7s corner 1
-                       predicted: actual/pred med 1.31 p90 4.26 within 2x-low 70% | not converged 0 | converged and >1%: 54 | extra seg (>1) 4 | ambiguous 3 | best listed pos med 2.4 shape 1.3
-flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.8 <1%   0 <5%   8 | shape med     6.7 mean    6.8 p90   11.6 <1%   0 <5%  30 | new better: pos  72% shape  75% | fit 0.26 seg 0.0 t 0.0s corner 26
+thesis free-form       n=60 fail 0 | position med     8.7 mean   9.32 p90   15.2 <1%   0 <5%  15 | shape med     4.8 mean   5.33 p90      9 <1%   0 <5%  58 | new better: pos  73% shape  75% | fit 0.26 seg nan t 0.4s corner 20
+new                    n=60 fail 0 | position med     3.2 mean   5.89 p90   13.6 <1%  15 <5%  53 | shape med     1.8 mean   2.89 p90   6.94 <1%  28 <5%  77 | new better: pos   0% shape   0% | fit 0.27 seg 1.0 t 5.4s corner 1
+                       predicted: actual/pred med 0.67 p90 1.30 within 2x-low 93% | not converged 0 | converged and >1%: 51 | extra seg (>1) 1 | ambiguous 3 | best listed pos med 2.6 shape 1.6
+flat                   n=60 fail 0 | position med      11 mean   11.6 p90   18.8 <1%   0 <5%   8 | shape med     6.7 mean    6.8 p90   11.6 <1%   0 <5%  30 | new better: pos  80% shape  82% | fit 0.26 seg 0.0 t 0.0s corner 26
 2023 published T       n=60 fail 0 | position med      26 mean   31.1 p90   68.8 <1%   2 <5%   7 | shape med      21 mean   24.9 p90   60.2 <1%   3 <5%  25 | new better: pos  78% shape  80% | fit 0.48 seg 1.1 t 0.1s corner 5
-2023 coarse            n=60 fail 0 | position med     9.6 mean     11 p90   18.2 <1%   0 <5%  12 | shape med     5.5 mean    6.4 p90   12.7 <1%   3 <5%  43 | new better: pos  67% shape  68% | fit 0.34 seg 3.2 t 0.2s corner 6
-2023 fine              n=60 fail 0 | position med     9.4 mean   10.6 p90   16.5 <1%   0 <5%   3 | shape med     6.3 mean   6.74 p90   10.6 <1%   0 <5%  30 | new better: pos  70% shape  77% | fit 0.26 seg 79.0 t 6.6s corner 52
+2023 coarse            n=60 fail 0 | position med     9.6 mean     11 p90   18.2 <1%   0 <5%  12 | shape med     5.5 mean    6.4 p90   12.7 <1%   3 <5%  43 | new better: pos  72% shape  78% | fit 0.34 seg 3.2 t 0.2s corner 6
+2023 fine              n=60 fail 0 | position med     9.4 mean   10.6 p90   16.5 <1%   0 <5%   3 | shape med     6.3 mean   6.74 p90   10.6 <1%   0 <5%  30 | new better: pos  77% shape  87% | fit 0.26 seg 79.0 t 6.6s corner 52
 
 == piecewise:0.001
-thesis free-form       n=40 fail 0 | position med     9.1 mean   9.55 p90   15.8 <1%   0 <5%  12 | shape med     5.2 mean   5.64 p90   8.86 <1%   0 <5%  48 | new better: pos  72% shape  68% | fit 0.12 seg nan t 0.3s corner 16
-new                    n=40 fail 0 | position med     3.4 mean   5.72 p90   13.9 <1%  20 <5%  57 | shape med     2.9 mean    3.7 p90   8.56 <1%  30 <5%  75 | new better: pos   0% shape   0% | fit 0.095 seg 2.4 t 46.1s corner 1
-                       predicted: actual/pred med 0.90 p90 3.92 within 2x-low 82% | not converged 0 | converged and >1%: 32 | extra seg (>1) 36 | ambiguous 0 | best listed pos med 2.1 shape 1.6
-flat                   n=40 fail 0 | position med      11 mean   12.1 p90   20.3 <1%   0 <5%   2 | shape med     6.5 mean   7.01 p90   11.2 <1%   0 <5%  25 | new better: pos  85% shape  78% | fit 0.11 seg 0.0 t 0.0s corner 10
-2023 published T       n=40 fail 0 | position med      28 mean   36.6 p90   91.6 <1%   0 <5%  10 | shape med      21 mean   31.8 p90   81.5 <1%   0 <5%  22 | new better: pos  78% shape  82% | fit 1.6 seg 1.1 t 0.1s corner 5
-2023 coarse            n=40 fail 0 | position med     9.7 mean   10.8 p90   15.9 <1%   0 <5%   0 | shape med     6.3 mean   7.11 p90     11 <1%   0 <5%  38 | new better: pos  82% shape  80% | fit 0.64 seg 3.4 t 0.2s corner 7
-2023 fine              n=40 fail 0 | position med     9.7 mean     11 p90   18.2 <1%   0 <5%  10 | shape med     6.2 mean   6.92 p90   10.8 <1%   0 <5%  28 | new better: pos  80% shape  75% | fit 0.11 seg 79.0 t 5.7s corner 50
+thesis free-form       n=40 fail 0 | position med     9.1 mean   9.55 p90   15.8 <1%   0 <5%  12 | shape med     5.2 mean   5.64 p90   8.86 <1%   0 <5%  48 | new better: pos  78% shape  75% | fit 0.12 seg nan t 0.3s corner 16
+new                    n=40 fail 0 | position med       3 mean   4.95 p90   12.3 <1%  22 <5%  62 | shape med       2 mean   3.35 p90   7.46 <1%  30 <5%  75 | new better: pos   0% shape   0% | fit 0.095 seg 2.4 t 45.3s corner 1
+                       predicted: actual/pred med 0.68 p90 1.64 within 2x-low 92% | not converged 0 | converged and >1%: 31 | extra seg (>1) 36 | ambiguous 0 | best listed pos med 2 shape 1.5
+flat                   n=40 fail 0 | position med      11 mean   12.1 p90   20.3 <1%   0 <5%   2 | shape med     6.5 mean   7.01 p90   11.2 <1%   0 <5%  25 | new better: pos  85% shape  80% | fit 0.11 seg 0.0 t 0.0s corner 10
+2023 published T       n=40 fail 0 | position med      28 mean   36.6 p90   91.6 <1%   0 <5%  10 | shape med      21 mean   31.8 p90   81.5 <1%   0 <5%  22 | new better: pos  82% shape  85% | fit 1.6 seg 1.1 t 0.1s corner 5
+2023 coarse            n=40 fail 0 | position med     9.7 mean   10.8 p90   15.9 <1%   0 <5%   0 | shape med     6.3 mean   7.11 p90     11 <1%   0 <5%  38 | new better: pos  88% shape  85% | fit 0.64 seg 3.4 t 0.2s corner 7
+2023 fine              n=40 fail 0 | position med     9.7 mean     11 p90   18.2 <1%   0 <5%  10 | shape med     6.2 mean   6.92 p90   10.8 <1%   0 <5%  28 | new better: pos  80% shape  78% | fit 0.11 seg 79.0 t 5.7s corner 50
 
 == helix:0.001
-thesis free-form       n=40 fail 0 | position med       6 mean   6.48 p90   11.4 <1%   0 <5%  42 | shape med     4.6 mean   4.82 p90   9.03 <1%   2 <5%  52 | new better: pos  88% shape  98% | fit 0.16 seg nan t 0.6s corner 19
-new                    n=40 fail 0 | position med    0.16 mean   1.88 p90   6.95 <1%  78 <5%  88 | shape med    0.09 mean  0.905 p90   2.02 <1%  82 <5%  95 | new better: pos   0% shape   0% | fit 0.093 seg 1.0 t 12.4s corner 0
-                       predicted: actual/pred med 0.85 p90 1.50 within 2x-low 95% | not converged 0 | converged and >1%: 9 | extra seg (>1) 0 | ambiguous 0 | best listed pos med 0.16 shape 0.089
-flat                   n=40 fail 0 | position med     8.1 mean   8.65 p90     14 <1%   0 <5%  15 | shape med       6 mean   6.49 p90   9.09 <1%   0 <5%  32 | new better: pos  90% shape  98% | fit 0.13 seg 0.0 t 0.0s corner 15
-2016 helix             n=40 fail 0 | position med    0.59 mean   25.4 p90   4.28 <1%  78 <5%  90 | shape med    0.36 mean   24.6 p90   1.15 <1%  88 <5%  95 | new better: pos  78% shape  72% | fit 0.13 seg nan t 4.1s corner 0
-2016 helix, refined    n=40 fail 0 | position med    0.53 mean   30.7 p90   2.45 <1%  85 <5%  95 | shape med    0.28 mean   30.3 p90  0.903 <1%  90 <5%  95 | new better: pos  75% shape  68% | fit 0.13 seg nan t 3.8s corner 0
+thesis free-form       n=40 fail 0 | position med       6 mean   6.48 p90   11.4 <1%   0 <5%  42 | shape med     4.6 mean   4.82 p90   9.03 <1%   2 <5%  52 | new better: pos  92% shape  98% | fit 0.16 seg nan t 0.6s corner 19
+new                    n=40 fail 0 | position med    0.16 mean   1.27 p90   4.48 <1%  78 <5%  90 | shape med    0.09 mean  0.579 p90   1.96 <1%  82 <5%  98 | new better: pos   0% shape   0% | fit 0.093 seg 1.0 t 5.2s corner 0
+                       predicted: actual/pred med 0.67 p90 1.40 within 2x-low 95% | not converged 0 | converged and >1%: 9 | extra seg (>1) 0 | ambiguous 0 | best listed pos med 0.15 shape 0.085
+flat                   n=40 fail 0 | position med     8.1 mean   8.65 p90     14 <1%   0 <5%  15 | shape med       6 mean   6.49 p90   9.09 <1%   0 <5%  32 | new better: pos  95% shape  98% | fit 0.13 seg 0.0 t 0.0s corner 15
+2016 helix             n=40 fail 0 | position med    0.59 mean   25.4 p90   4.28 <1%  78 <5%  90 | shape med    0.36 mean   24.6 p90   1.15 <1%  88 <5%  95 | new better: pos  80% shape  75% | fit 0.13 seg nan t 1.1s corner 0
+2016 helix, refined    n=40 fail 0 | position med    0.53 mean   30.7 p90   2.45 <1%  85 <5%  95 | shape med    0.28 mean   30.3 p90  0.903 <1%  90 <5%  95 | new better: pos  78% shape  70% | fit 0.13 seg nan t 1.1s corner 0
 2023 published T       n=40 fail 0 | position med      42 mean   44.8 p90   71.5 <1%   0 <5%   5 | shape med      38 mean   39.7 p90   65.2 <1%   2 <5%  10 | new better: pos  95% shape  95% | fit 2.1 seg 1.4 t 0.1s corner 5
-2023 coarse            n=40 fail 0 | position med     8.5 mean     11 p90   17.9 <1%   0 <5%   5 | shape med     7.1 mean   8.24 p90     14 <1%   2 <5%  20 | new better: pos  95% shape  98% | fit 0.47 seg 5.0 t 0.3s corner 9
-2023 fine              n=40 fail 0 | position med     6.9 mean   7.82 p90   10.7 <1%   0 <5%  10 | shape med     5.8 mean   6.09 p90   8.33 <1%   0 <5%  32 | new better: pos  90% shape  98% | fit 0.13 seg 79.0 t 6.2s corner 51
+2023 coarse            n=40 fail 0 | position med     8.5 mean     11 p90   17.9 <1%   0 <5%   5 | shape med     7.1 mean   8.24 p90     14 <1%   2 <5%  20 | new better: pos  98% shape 100% | fit 0.47 seg 5.0 t 0.3s corner 9
+2023 fine              n=40 fail 0 | position med     6.9 mean   7.82 p90   10.7 <1%   0 <5%  10 | shape med     5.8 mean   6.09 p90   8.33 <1%   0 <5%  32 | new better: pos  92% shape  98% | fit 0.13 seg 79.0 t 6.2s corner 51
 
 == helix:0.003
-thesis free-form       n=40 fail 0 | position med     6.7 mean   6.47 p90   10.8 <1%   0 <5%  38 | shape med     4.6 mean   4.86 p90   9.06 <1%   2 <5%  57 | new better: pos  95% shape  98% | fit 0.23 seg nan t 0.6s corner 20
-new                    n=40 fail 0 | position med     0.5 mean   1.71 p90   6.79 <1%  70 <5%  88 | shape med    0.25 mean  0.913 p90   1.77 <1%  80 <5%  95 | new better: pos   0% shape   0% | fit 0.21 seg 1.1 t 6.3s corner 0
-                       predicted: actual/pred med 0.86 p90 1.95 within 2x-low 90% | not converged 0 | converged and >1%: 12 | extra seg (>1) 3 | ambiguous 0 | best listed pos med 0.49 shape 0.23
-flat                   n=40 fail 0 | position med     8.1 mean   8.65 p90     14 <1%   0 <5%  15 | shape med       6 mean   6.49 p90   9.07 <1%   0 <5%  32 | new better: pos 100% shape 100% | fit 0.21 seg 0.0 t 0.0s corner 16
-2016 helix             n=40 fail 0 | position med    0.59 mean   16.9 p90   4.26 <1%  75 <5%  92 | shape med    0.36 mean   16.3 p90   2.03 <1%  82 <5%  98 | new better: pos  65% shape  52% | fit 0.22 seg nan t 2.5s corner 0
-2016 helix, refined    n=40 fail 0 | position med    0.56 mean   11.9 p90   2.12 <1%  78 <5%  95 | shape med    0.33 mean   11.5 p90  0.906 <1%  90 <5%  95 | new better: pos  60% shape  52% | fit 0.22 seg nan t 2.5s corner 0
-2023 published T       n=40 fail 0 | position med      41 mean   44.8 p90   71.9 <1%   0 <5%   5 | shape med      37 mean   39.7 p90   65.6 <1%   0 <5%  10 | new better: pos  92% shape  95% | fit 1.6 seg 1.4 t 0.1s corner 5
-2023 coarse            n=40 fail 0 | position med     8.9 mean   12.2 p90   23.6 <1%   0 <5%  10 | shape med       7 mean   8.85 p90   20.4 <1%   2 <5%  25 | new better: pos  95% shape  98% | fit 0.35 seg 5.1 t 0.3s corner 7
-2023 fine              n=40 fail 0 | position med     7.2 mean   7.87 p90   11.1 <1%   0 <5%  12 | shape med     5.7 mean   6.04 p90   8.73 <1%   0 <5%  35 | new better: pos  98% shape 100% | fit 0.21 seg 79.0 t 4.8s corner 55
+thesis free-form       n=40 fail 0 | position med     6.7 mean   6.47 p90   10.8 <1%   0 <5%  38 | shape med     4.6 mean   4.86 p90   9.06 <1%   2 <5%  57 | new better: pos  90% shape  92% | fit 0.23 seg nan t 0.6s corner 20
+new                    n=40 fail 0 | position med    0.51 mean   2.43 p90   7.92 <1%  68 <5%  85 | shape med    0.24 mean   1.38 p90   4.32 <1%  75 <5%  92 | new better: pos   0% shape   0% | fit 0.21 seg 1.1 t 3.8s corner 0
+                       predicted: actual/pred med 0.75 p90 1.91 within 2x-low 90% | not converged 0 | converged and >1%: 13 | extra seg (>1) 3 | ambiguous 0 | best listed pos med 0.51 shape 0.24
+flat                   n=40 fail 0 | position med     8.1 mean   8.65 p90     14 <1%   0 <5%  15 | shape med       6 mean   6.49 p90   9.07 <1%   0 <5%  32 | new better: pos  92% shape  95% | fit 0.21 seg 0.0 t 0.0s corner 16
+2016 helix             n=40 fail 0 | position med    0.59 mean   16.9 p90   4.26 <1%  75 <5%  92 | shape med    0.36 mean   16.3 p90   2.03 <1%  82 <5%  98 | new better: pos  65% shape  50% | fit 0.22 seg nan t 0.9s corner 0
+2016 helix, refined    n=40 fail 0 | position med    0.56 mean   11.9 p90   2.12 <1%  78 <5%  95 | shape med    0.33 mean   11.5 p90  0.906 <1%  90 <5%  95 | new better: pos  60% shape  52% | fit 0.22 seg nan t 0.9s corner 0
+2023 published T       n=40 fail 0 | position med      41 mean   44.8 p90   71.9 <1%   0 <5%   5 | shape med      37 mean   39.7 p90   65.6 <1%   0 <5%  10 | new better: pos  92% shape  92% | fit 1.6 seg 1.4 t 0.1s corner 5
+2023 coarse            n=40 fail 0 | position med     8.9 mean   12.2 p90   23.6 <1%   0 <5%  10 | shape med       7 mean   8.85 p90   20.4 <1%   2 <5%  25 | new better: pos  92% shape  92% | fit 0.35 seg 5.1 t 0.3s corner 7
+2023 fine              n=40 fail 0 | position med     7.2 mean   7.87 p90   11.1 <1%   0 <5%  12 | shape med     5.7 mean   6.04 p90   8.73 <1%   0 <5%  35 | new better: pos  90% shape  95% | fit 0.21 seg 79.0 t 4.8s corner 55
 
 == helix:0.01
-thesis free-form       n=40 fail 0 | position med     6.4 mean   6.75 p90     11 <1%   0 <5%  38 | shape med     4.7 mean   5.06 p90    9.7 <1%   2 <5%  57 | new better: pos  82% shape  82% | fit 0.26 seg nan t 0.7s corner 22
-new                    n=40 fail 0 | position med     1.1 mean   4.17 p90   11.4 <1%  40 <5%  75 | shape med    0.67 mean   2.62 p90   7.85 <1%  65 <5%  80 | new better: pos   0% shape   0% | fit 0.26 seg 1.1 t 3.6s corner 0
-                       predicted: actual/pred med 1.09 p90 2.33 within 2x-low 85% | not converged 0 | converged and >1%: 24 | extra seg (>1) 2 | ambiguous 4 | best listed pos med 1 shape 0.63
-flat                   n=40 fail 0 | position med     8.1 mean   8.68 p90   13.9 <1%   0 <5%  15 | shape med     6.1 mean   6.49 p90   8.98 <1%   0 <5%  30 | new better: pos  82% shape  88% | fit 0.25 seg 0.0 t 0.0s corner 36
-2016 helix             n=40 fail 0 | position med    0.81 mean   32.7 p90    5.8 <1%  60 <5%  85 | shape med    0.46 mean   31.5 p90   1.83 <1%  80 <5%  95 | new better: pos  42% shape  35% | fit 0.27 seg nan t 1.7s corner 0
-2016 helix, refined    n=40 fail 0 | position med     0.8 mean   30.1 p90   5.55 <1%  57 <5%  88 | shape med    0.45 mean   29.2 p90   1.73 <1%  80 <5%  95 | new better: pos  40% shape  35% | fit 0.27 seg nan t 1.8s corner 0
-2023 published T       n=40 fail 0 | position med      41 mean   42.4 p90   71.8 <1%   0 <5%   5 | shape med      35 mean     37 p90   63.8 <1%   0 <5%  12 | new better: pos  92% shape  90% | fit 0.65 seg 1.4 t 0.1s corner 5
-2023 coarse            n=40 fail 0 | position med      11 mean   12.2 p90   19.2 <1%   0 <5%   8 | shape med     7.4 mean    8.7 p90   15.1 <1%   0 <5%  20 | new better: pos  85% shape  82% | fit 0.29 seg 5.1 t 0.3s corner 11
-2023 fine              n=40 fail 0 | position med     7.6 mean   8.07 p90     12 <1%   0 <5%  12 | shape med     5.9 mean   6.12 p90   8.61 <1%   0 <5%  35 | new better: pos  82% shape  88% | fit 0.25 seg 79.0 t 6.1s corner 53
+thesis free-form       n=40 fail 0 | position med     6.4 mean   6.75 p90     11 <1%   0 <5%  38 | shape med     4.7 mean   5.06 p90    9.7 <1%   2 <5%  57 | new better: pos  78% shape  78% | fit 0.26 seg nan t 0.7s corner 22
+new                    n=40 fail 0 | position med     1.3 mean   3.72 p90   10.5 <1%  40 <5%  70 | shape med    0.77 mean   2.29 p90   6.95 <1%  57 <5%  82 | new better: pos   0% shape   0% | fit 0.26 seg 1.1 t 2.4s corner 0
+                       predicted: actual/pred med 0.91 p90 1.98 within 2x-low 90% | not converged 0 | converged and >1%: 24 | extra seg (>1) 2 | ambiguous 4 | best listed pos med 1.2 shape 0.73
+flat                   n=40 fail 0 | position med     8.1 mean   8.68 p90   13.9 <1%   0 <5%  15 | shape med     6.1 mean   6.49 p90   8.98 <1%   0 <5%  30 | new better: pos  88% shape  92% | fit 0.25 seg 0.0 t 0.0s corner 36
+2016 helix             n=40 fail 0 | position med    0.81 mean   32.7 p90    5.8 <1%  60 <5%  85 | shape med    0.46 mean   31.5 p90   1.83 <1%  80 <5%  95 | new better: pos  32% shape  30% | fit 0.27 seg nan t 0.8s corner 0
+2016 helix, refined    n=40 fail 0 | position med     0.8 mean   30.1 p90   5.55 <1%  57 <5%  88 | shape med    0.45 mean   29.2 p90   1.73 <1%  80 <5%  95 | new better: pos  32% shape  32% | fit 0.27 seg nan t 0.8s corner 0
+2023 published T       n=40 fail 0 | position med      41 mean   42.4 p90   71.8 <1%   0 <5%   5 | shape med      35 mean     37 p90   63.8 <1%   0 <5%  12 | new better: pos  90% shape  88% | fit 0.65 seg 1.4 t 0.1s corner 5
+2023 coarse            n=40 fail 0 | position med      11 mean   12.2 p90   19.2 <1%   0 <5%   8 | shape med     7.4 mean    8.7 p90   15.1 <1%   0 <5%  20 | new better: pos  88% shape  85% | fit 0.29 seg 5.1 t 0.3s corner 11
+2023 fine              n=40 fail 0 | position med     7.6 mean   8.07 p90     12 <1%   0 <5%  12 | shape med     5.9 mean   6.12 p90   8.61 <1%   0 <5%  35 | new better: pos  82% shape  90% | fit 0.25 seg 79.0 t 6.1s corner 53
 
 == hand
 thesis free-form       n=40 fit rms med 0.080 max 0.116 | segments med nan | tangent jump med nan | curvature jump nan | corner med 28.7 p90 41.7 | time 0.7 | conv 0
-new                    n=40 fit rms med 0.062 max 0.098 | segments med 5 | tangent jump med 0.0 | curvature jump 0.0 | corner med 4.8 p90 9.3 | time 82.3 | conv 40
+new                    n=40 fit rms med 0.057 max 0.124 | segments med 5 | tangent jump med 0.0 | curvature jump 0.0 | corner med 4.1 p90 10.2 | time 87.2 | conv 40
 2023 published T       n=40 fit rms med 2.531 max 4.921 | segments med 1 | tangent jump med 0.0 | curvature jump 0.0 | corner med 6.2 p90 8.2 | time 0.1 | conv 0
 2023 coarse            n=40 fit rms med 0.395 max 1.361 | segments med 7 | tangent jump med 11.1 | curvature jump 79.6 | corner med 19.9 p90 49.6 | time 0.5 | conv 0
 2023 fine              n=40 fit rms med 0.028 max 0.034 | segments med 79 | tangent jump med 70.3 | curvature jump 171.4 | corner med 58.0 p90 74.5 | time 6.3 | conv 0
 
 == piecewise, new solver without the segment-by-segment search
-n=100 position median 2.1 mean 44.2 max 1.47e+03; above 1%: 55; not converged 60, of which above 1%: 55; time median 37.5s
+n=100 position median 0.00034 mean 41.1 max 1.41e+03; above 1%: 44; not converged 48, of which above 1%: 44; time median 37.8s

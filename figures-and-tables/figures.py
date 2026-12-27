@@ -75,7 +75,7 @@ ROWS = [('new', 'This paper', BL), ('helix2016', 'Helix method', '#555'), ('free
 def fig4():
     from hn import D
     fig = plt.figure(figsize=(6.9, 5.3)); gs = fig.add_gridspec(3, 1, height_ratios=[1, .95, 1.25], hspace=.3); g1, g2 = gs[0].subgridspec(1, 5, wspace=.12), gs[1].subgridspec(1, 5, wspace=.12); g3 = gs[2].subgridspec(1, 2, wspace=.42)
-    for j, (k, s) in enumerate(zip('loops_row loops_corner loops_column bend flat_spiral'.split(), (4, 6, 1, 3, 4))):
+    for j, (k, s) in enumerate(zip('loops_row loops_corner loops_column bend flat_spiral'.split(), (4, 5, 1, 2, 4))):
         Q = resample(np.loadtxt(f'{B}/hand-drawn/traced/{k}.txt'), 400); X = np.loadtxt(f'{B}/hand-drawn/new-solver/{k}.txt'); Y = np.loadtxt(f'{B}/hand-drawn/other-methods/{k}__2023_coarse.txt')
         a = fig.add_subplot(g1[j]); a.plot(*Q.T, color=LG, lw=3.6, solid_capstyle='round'); a.plot(X[:, 0], X[:, 1], color=BL, lw=1); a.set_title(f'({"abcde"[j]}) {s} segment{"s"*(s > 1)}', fontsize=9, loc='left')
         b = fig.add_subplot(g2[j]); v = np.linalg.svd(Q-Q.mean(0), full_matrices=False)[2][0]; v = v*np.sign(v[np.argmax(abs(v))]); zc = lambda A: resample(A, 300)[:, 2]-resample(A, 300)[:, 2].mean()

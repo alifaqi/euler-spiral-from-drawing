@@ -4,3 +4,6 @@ python3 compare.py new results/new_spline.csv spline/40
 python3 compare.py new results/new_piecewise.csv piecewise/100
 python3 compare.py new results/new_piecewise_noise.csv piecewise:0.001/40
 python3 compare.py new results/new_hand.csv hand/40
+python3 sampling.py
+python3 known_count.py
+python3 proportional.py

@@ -18,6 +18,6 @@ def d3(X,Y):
         D=X*[1,1,m]-Y; D[:,2]-=D[:,2].mean(); r.append(np.sqrt((D**2).sum(1).mean()))
     return 100*min(r)/L
 def wobble(k):
-    """offset of the stroke from its fitted smooth curve, per unit length, at 400 even positions"""
-    Q=stroke(k); L=np.linalg.norm(np.diff(Q,axis=0),axis=1).sum(); B=rs(sols(k,0.005)[0].sample(4000)[1][:,:2],8000)
-    return (Q-B[cKDTree(B).query(Q)[1]])/L
+    """offset of the stroke from a smooth curve fitted to it, per unit length, at 400 even positions. Stored, so that the
+    test curves stay the same when the solver changes; it was measured with the first version of the solver."""
+    return np.loadtxt(f'{DATA}/wobble/{k}.txt')

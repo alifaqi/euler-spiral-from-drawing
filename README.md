@@ -12,7 +12,7 @@ A 3D Euler spiral is a space curve whose curvature and torsion are linear in arc
 | `comparison/` | synthetic test curves, reimplementations of three earlier methods, tuning, and the result for every curve |
 | `hand-drawn/` | five traced hand drawings, synthetic curves with the same wobble, and a scanned pen spring |
 | `theory-checks/` | numerical and symbolic checks of the theorems. They are not part of the proofs |
-| `figures-and-tables/` | makes the figures and the two result tables of the paper from the stored results |
+| `figures-and-tables/` | makes the figures and the three result tables of the paper from the stored results |
 
 ## Quick start
 
@@ -34,14 +34,16 @@ s, xyz, tangent, curvature_torsion = best.sample(1000)
 
 | In the paper | Script | Data |
 |---|---|---|
-| Tables of position and shape error | `figures-and-tables/tables.py` | `comparison/results/` |
+| Tables of position error, shape error and spread | `figures-and-tables/tables.py` | `comparison/results/` |
 | Figures | `figures-and-tables/figures.py <out folder>` | stored results |
 | Text on the synthetic tests | `comparison/report.py` | `comparison/tables.txt` |
+| Sampling, known number of segments, numerical tolerance | `comparison/sampling.py`, `known_count.py`, `proportional.py` | `comparison/extra/` |
 | Hand drawings and spring | `figures-and-tables/hn.py`, `hand-drawn/code/measure.py` | `hand-drawn/results/` |
 | Numerical checks (a) | `theory-checks/global/asymptotics.py`, `theory-checks/after-review/far_error_orders.py` | `theory-checks/after-review/second-round/lz8.log` |
 | Numerical checks (b) | `theory-checks/global/symbolic_checks.py`, `theory-checks/after-review/symbolic.py` | |
 | Numerical checks (c) | `theory-checks/global/count_solutions.py` | |
 | Numerical checks (d) | `theory-checks/referee/run_jets.py`, `near.py` | `theory-checks/referee/run_jets_30_16.log` |
+| Corollaries 1 and 2, and the example without a uniform error bound | `theory-checks/publication-review/checks.py` | |
 | Short arcs that are nearly ambiguous | `theory-checks/referee/short.py` | |
 
 Run each script from inside its own folder.
@@ -49,9 +51,14 @@ Run each script from inside its own folder.
 ## Read before use
 
 - A good fit to the drawing is no evidence that the depth is right. If the original curve is not a piecewise Euler spiral, the solver gives no warning.
+- A small tolerance is not the same as an exact drawing. Two different spirals can have drawings that agree to about 5e-8 of the length. On 240 further exact curves (`comparison/proportional.py`), one result was 1.3 % off without a warning.
 - With noise or short curves the depth is uncertain, and the predicted error can be too small.
-- Reruns can differ slightly from the stored results. For noisy input near the tolerance, even rounding errors can change the number of segments. In one synthetic example (`loopy`, curve 12), changing the input by about one part in 10^12 moves the error between 0.9 % and 4.9 %.
+- Reruns on another machine can differ slightly from the stored results. For hand-like input the result can also depend strongly on the tolerance: in one synthetic example (`loopy`, curve 12) the error is 4.9 % at a tolerance of 0.5 % and 0.9 % at 1 %.
 - The earlier methods are reimplementations, tuned on separate curves. They are not the original programs.
+
+## Versions
+
+The solver was revised on 27 December 2026: fits are no longer cut off early, the closest-point search was corrected, and unneeded joints are removed. All stored results of the new solver were rerun. The first version is commit e81c475.
 
 ## Origin
 

@@ -49,3 +49,17 @@ for want, P in (('line', flat_spiral(0, 0)), ('arc', flat_spiral(4, 0)), ('flat 
             assert len({round(s.expected_error, 6) for s in S}) == 4
             assert all(cKDTree(s.sample(20000)[1][:, :2]).query(P)[0].max() < 1e-7 for s in S)
 print('ambiguous drawings: ok')
+
+# 2026-12-27: a slow fit must be finished, and joints that are not needed must go
+def proportional(seed, i):
+    """The curves on which an earlier version added segments: torsion = curvature / c."""
+    g = np.random.default_rng([seed, 77, i]); s0 = g.uniform(-4, 16, 1); T = g.uniform(np.pi / 2, 3 * np.pi, 1)
+    a = np.where(s0 < 0, np.maximum(10 * T - s0 ** 2, .05), 10 * T + s0 ** 2) ** .5; k = np.r_[s0, a]
+    turn = k.sum() / 2 if s0 >= 0 else (k ** 2).sum() / (2 * (k[1] - k[0])); k = k * T / turn
+    t = k / g.uniform(2, 50, 1); return E.truth(np.array([0, 10.]), k / 10, t / 10, E.rot(g))
+for seed, i in ((20270105, 40), (31337, 24), (90210, 189)):
+    G, K = proportional(seed, i); s = reconstruct(G[:, :2], tol=1e-7, max_segments=4)[0]
+    assert s.segments == 1 and s.converged and error(s, G, K) < 0.01, (seed, i, s)
+G, K = E.sample(np.random.default_rng([20270105, 2, 12]), 'piecewise'); s = reconstruct(G[:, :2], tol=1e-7, max_segments=4)[0]
+assert s.segments == 2 and error(s, G, K) < 0.01, s
+print('slow fits and unneeded joints: ok')

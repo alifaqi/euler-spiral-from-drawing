@@ -22,7 +22,7 @@ best.converged, best.expected_error, best.probability, best.segments, best.ambig
 
 - `converged=False`: the drawing was not matched. Do not use the depth. Retry with another `seed` or a higher `restarts`.
 - `expected_error`: predicted RMS 3D error / curve length. It is only meaningful if the true curve really is a piecewise Euler spiral.
-- `ambiguous`: `''`, or `'line'`, `'arc'`, `'flat spiral'` when the drawing is one of these within its uncertainty. Then infinitely many spirals share it. For an arc or a flat spiral (one or more segments) the list holds equally probable members of that family: curvature sin(a)^2 K, torsion sin(a) cos(a) K, where K is the curvature of the drawing and a the angle between tangent and view direction. Do not use the depth without other information. A drawing merely close to these cases is not marked, but gets a large `expected_error`.
+- `ambiguous`: `''`, or `'line'`, `'arc'`, `'flat spiral'` when the drawing is one of these within its uncertainty. Then infinitely many spirals share it. For an arc or a flat spiral (one or more segments) the list holds examples from that family, spaced evenly in |cos(a)| (they show the range of solutions and are not equally probable answers): curvature sin(a)^2 K, torsion sin(a) cos(a) K, where K is the curvature of the drawing and a the angle between tangent and view direction. Do not use the depth without other information. A drawing merely close to these cases is not marked, but gets a large `expected_error`.
 - The mirror image in z (`best.mirrored()`) always has the same projection. No method can tell them apart.
 
 ## Test
@@ -40,9 +40,12 @@ best.converged, best.expected_error, best.probability, best.segments, best.ambig
 
 Each of these cured a fault of an earlier version.
 
-1. **Distance to the curve near sharp turns.** Where a spiral runs nearly along the view direction, its drawing turns back within one or two integration steps. The solver then measured the distance to the wrong branch, so even the true curve appeared not to fit. This caused both the extra segments and most false `converged=False`. Now every step that can contain the closest point is searched, and the foot point is found by safeguarded Newton iteration on a quintic interpolant.
+1. **Distance to the curve near sharp turns.** Where a spiral runs nearly along the view direction, its drawing turns back within one or two integration steps. The solver then measured the distance to the wrong branch, so even the true curve appeared not to fit. This caused both the extra segments and most false `converged=False`. Now all steps near the current match are searched (see 6), and the foot point is found by safeguarded Newton iteration on a quintic interpolant.
 2. **Acceptance level under noise.** It is three standard deviations above the noise level. The noise estimate uses a clipped RMS and also works for rounded coordinates.
 3. **Sparse input.** Points were interpolated on the chords, off the curve, when there were 100 or fewer. Now the given points are used (below 15 points, chords are still used).
 4. **Ambiguous drawings.** See `ambiguous` above.
+5. **Unfinished fits.** A fit goes on while another round of 60 steps still lowers the misfit by more than 1 %. Cutting it off made the solver reject correct spirals and add segments.
+6. **Closest-point score.** Candidates are closest points within 12 integration steps of the current match, ranked by squared distance plus shift penalty; steps are skipped only by a lower bound of that same score.
+7. **Unneeded joints** are removed at the end if the shorter model still fits. `segments=` fixes the number of segments if it is known.
 
-Known limits: with noise, a few drawings of one spiral still get a second segment (4 of 60 at 1 % noise in the comparison), and `expected_error` is somewhat too small at noise of 0.3 % and more. Clean curves with several segments can still fail; `converged=False` marks them.
+Known limits: with noise, a few drawings of one spiral still get a second segment (1 to 3 of 60, depending on the noise, in the comparison), and `expected_error` can be too small: in the worst tenth of noisy cases the real error is 1.3 to 2 times larger or more. Clean curves with several segments can still fail; `converged=False` marks them. Two clearly different spirals can have drawings that agree to about 5e-8 of the length, so even at `tol=1e-7` a wrong one is possible; use a smaller tolerance if the input is that accurate.

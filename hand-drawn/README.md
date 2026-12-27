@@ -6,7 +6,7 @@
 - `results/r_<drawing>_<tolerance>.json`: solutions of the new solver. `results/strokes.txt`: misfit, segments, change of the 3D result with the tolerance, size of the wobble. No true 3D shape exists for these drawings.
 
 ## Synthetic curves with the wobble of the drawings
-Computer-generated spirals of known shape, plus the deviation measured on the five drawings (0.18-0.34 % RMS of the length). They are NOT hand-drawn.
+Computer-generated spirals of known shape, plus the deviation measured on the five drawings (0.18-0.34 % RMS of the length). The deviation is stored in `wobble/`. It was measured with the first version of the solver and kept, so that all methods and versions get the same input. They are NOT hand-drawn.
 - `synth`: 24 curves of 0.25-1.5 turns. `loopy`: 18 single spirals of 2.5-5 turns.
 - `results/synth_*.csv`, `loopy_*.csv`: new solver; columns are explained in the scripts. `tuned_*.csv`: older methods with the settings of `../comparison` (columns: set, curve, method, 3D error, misfit). `noiseset_*.csv`: helix and free-form methods with their settings for noisy input; the conclusions are the same.
 - 3D error = RMS distance in % of the 3D length, up to the mirror image, depth centred. `results/synthetic-summary.txt`: percentiles (0, 25, 50, 75, 100).
@@ -18,4 +18,4 @@ Data: Juurakko, Purisha, Sarkka 2019, "CT Data of a Pen-Spring", doi 10.5281/zen
 - `springwob_*`: the same views with the wobble of the looped drawings added.
 
 ## Rerun
-From `code/`: `run1.py <drawing> <tolerance> <most segments>`, `measure.py`, `synth.py <0|1|2>`, `loopy.py <0|1|2>`, `spring.py <0|1|2> 3.5 [wobble]`, `tuned.py <0-3>`, `noiseset.py <0|1|2>`, `sumt.py`. They overwrite the files in `results/`.
+From `code/`: `run1.py <drawing> <tolerance> <most segments>`, `measure.py`, `synth.py <0|1|2>`, `loopy.py <0|1|2>`, `spring.py <0|1|2> 3.5 [wobble]`, `rounding.py` (tiny changes of the input), `tuned.py <0-3>`, `noiseset.py <0|1|2>`, `sumt.py`. They overwrite the files in `results/`.
